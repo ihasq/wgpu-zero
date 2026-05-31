@@ -2,6 +2,7 @@
 
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 enum {
@@ -11,6 +12,127 @@ enum {
   BYTES_PER_ROW = 256,
   READBACK_SIZE = IMAGE_HEIGHT * BYTES_PER_ROW
 };
+
+static uint32_t crc32_update(uint32_t crc, uint8_t const *data, size_t size) {
+  crc = ~crc;
+  for (size_t i = 0; i < size; ++i) {
+    crc ^= data[i];
+    for (uint32_t bit = 0; bit < 8; ++bit) {
+      uint32_t mask = 0u - (crc & 1u);
+      crc = (crc >> 1) ^ (0xEDB88320u & mask);
+    }
+  }
+  return ~crc;
+}
+
+static uint32_t adler32(uint8_t const *data, size_t size) {
+  uint32_t a = 1;
+  uint32_t b = 0;
+  for (size_t i = 0; i < size; ++i) {
+    a = (a + data[i]) % 65521u;
+    b = (b + a) % 65521u;
+  }
+  return (b << 16) | a;
+}
+
+static void put_be32(uint8_t *dst, uint32_t value) {
+  dst[0] = (uint8_t)(value >> 24);
+  dst[1] = (uint8_t)(value >> 16);
+  dst[2] = (uint8_t)(value >> 8);
+  dst[3] = (uint8_t)value;
+}
+
+static int write_chunk(FILE *file, char const type[4], uint8_t const *data, uint32_t size) {
+  uint8_t header[8];
+  put_be32(header, size);
+  memcpy(header + 4, type, 4);
+  if (fwrite(header, 1, sizeof(header), file) != sizeof(header)) {
+    return 0;
+  }
+  if (size != 0 && fwrite(data, 1, size, file) != size) {
+    return 0;
+  }
+  uint32_t crc = crc32_update(0, (uint8_t const *)type, 4);
+  if (size != 0) {
+    crc = crc32_update(crc, data, size);
+  }
+  uint8_t crc_bytes[4];
+  put_be32(crc_bytes, crc);
+  return fwrite(crc_bytes, 1, sizeof(crc_bytes), file) == sizeof(crc_bytes);
+}
+
+static int write_png_rgb(char const *path, uint8_t const *pixels) {
+  size_t const stride = IMAGE_WIDTH * 3u + 1u;
+  size_t const raw_size = stride * IMAGE_HEIGHT;
+  uint8_t *raw = (uint8_t *)malloc(raw_size);
+  if (raw == NULL) {
+    return 0;
+  }
+  for (uint32_t y = 0; y < IMAGE_HEIGHT; ++y) {
+    uint8_t *row = raw + y * stride;
+    row[0] = 0;
+    for (uint32_t x = 0; x < IMAGE_WIDTH; ++x) {
+      uint8_t const *src = pixels + y * BYTES_PER_ROW + x * BYTES_PER_PIXEL;
+      uint8_t *dst = row + 1u + x * 3u;
+      dst[0] = src[0];
+      dst[1] = src[1];
+      dst[2] = src[2];
+    }
+  }
+
+  size_t const block_count = (raw_size + 65534u) / 65535u;
+  size_t const zlib_size = 2u + raw_size + block_count * 5u + 4u;
+  uint8_t *zlib = (uint8_t *)malloc(zlib_size);
+  if (zlib == NULL) {
+    free(raw);
+    return 0;
+  }
+  size_t out = 0;
+  zlib[out++] = 0x78;
+  zlib[out++] = 0x01;
+  size_t offset = 0;
+  while (offset < raw_size) {
+    uint16_t block_size = (uint16_t)((raw_size - offset) > 65535u ? 65535u : (raw_size - offset));
+    uint8_t final_block = (offset + block_size == raw_size) ? 1u : 0u;
+    zlib[out++] = final_block;
+    zlib[out++] = (uint8_t)block_size;
+    zlib[out++] = (uint8_t)(block_size >> 8);
+    uint16_t nlen = (uint16_t)~block_size;
+    zlib[out++] = (uint8_t)nlen;
+    zlib[out++] = (uint8_t)(nlen >> 8);
+    memcpy(zlib + out, raw + offset, block_size);
+    out += block_size;
+    offset += block_size;
+  }
+  put_be32(zlib + out, adler32(raw, raw_size));
+  out += 4;
+
+  FILE *file = fopen(path, "wb");
+  if (file == NULL) {
+    free(zlib);
+    free(raw);
+    return 0;
+  }
+  static uint8_t const signature[8] = {0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n'};
+  uint8_t ihdr[13];
+  put_be32(ihdr, IMAGE_WIDTH);
+  put_be32(ihdr + 4, IMAGE_HEIGHT);
+  ihdr[8] = 8;
+  ihdr[9] = 2;
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
+  int ok = fwrite(signature, 1, sizeof(signature), file) == sizeof(signature) &&
+           write_chunk(file, "IHDR", ihdr, sizeof(ihdr)) &&
+           write_chunk(file, "IDAT", zlib, (uint32_t)out) &&
+           write_chunk(file, "IEND", NULL, 0);
+  if (fclose(file) != 0) {
+    ok = 0;
+  }
+  free(zlib);
+  free(raw);
+  return ok;
+}
 
 typedef struct AdapterRequest {
   WGPUBool done;
@@ -84,7 +206,8 @@ static int pump_until_done(WGPUZeroRenderApi const *api,
   return *done == WGPU_TRUE;
 }
 
-int main(void) {
+int main(int argc, char **argv) {
+  char const *png_path = argc > 1 ? argv[1] : NULL;
   WGPUZeroRenderApi api;
   if (!wgpuZeroLoadRenderApi(&api)) {
     fputs("wgpu-zero: render API table is incomplete\n", stderr);
@@ -347,6 +470,10 @@ int main(void) {
       }
     }
   }
+  if (png_path != NULL && !write_png_rgb(png_path, pixels)) {
+    fprintf(stderr, "wgpu-zero: failed to write PNG: %s\n", png_path);
+    goto cleanup;
+  }
   api.bufferUnmap(readback_buffer);
 
   if (colored_pixels < 256) {
@@ -355,7 +482,12 @@ int main(void) {
     goto cleanup;
   }
 
-  printf("wgpu-zero render cube result: colored_pixels=%u\n", colored_pixels);
+  if (png_path != NULL) {
+    printf("wgpu-zero render cube result: colored_pixels=%u png=%s\n",
+           colored_pixels, png_path);
+  } else {
+    printf("wgpu-zero render cube result: colored_pixels=%u\n", colored_pixels);
+  }
   rc = 0;
 
 cleanup:

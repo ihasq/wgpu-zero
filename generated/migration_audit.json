@@ -1,0 +1,117 @@
+{
+  "cProcTables": {
+    "drift": [],
+    "functionDecls": {
+      "generated": 226
+    },
+    "generatedTables": 2,
+    "includes": {
+      "functionDecls": true,
+      "procLoaders": true,
+      "procTables": true,
+      "procTypedefs": true,
+      "supportTypes": true
+    },
+    "supportTypes": {
+      "generated": 2
+    },
+    "tables": {
+      "ComputeApi": {
+        "actualCount": 41,
+        "drift": {
+          "countDrift": false,
+          "extraFields": [],
+          "loadDrift": [],
+          "missingFields": [],
+          "readyOrderDrift": false,
+          "typeDrift": [],
+          "typedefDrift": []
+        },
+        "expectedCount": 41,
+        "fieldCount": 41,
+        "loadFieldCount": 41,
+        "readyFieldCount": 41
+      },
+      "RenderApi": {
+        "actualCount": 37,
+        "drift": {
+          "countDrift": false,
+          "extraFields": [],
+          "loadDrift": [],
+          "missingFields": [],
+          "readyOrderDrift": false,
+          "typeDrift": [],
+          "typedefDrift": []
+        },
+        "expectedCount": 37,
+        "fieldCount": 37,
+        "loadFieldCount": 37,
+        "readyFieldCount": 37
+      }
+    }
+  },
+  "currentLib": "src/lib.0",
+  "drift": {
+    "aliases": [],
+    "constants": [],
+    "enums": [],
+    "flagHelpers": [],
+    "procTables": [],
+    "structs": [],
+    "supportStructs": []
+  },
+  "manualOnlyCurrent": {
+    "aliases": [],
+    "constants": [],
+    "enums": [],
+    "flagHelpers": [],
+    "procTables": [],
+    "structs": []
+  },
+  "missingFromCurrent": {
+    "aliases": [],
+    "constants": [],
+    "enums": [],
+    "flagHelpers": [],
+    "procTables": [],
+    "structs": [],
+    "supportStructs": []
+  },
+  "nativeOverlay": {
+    "drift": {
+      "flagHelpers": [],
+      "structs": [],
+      "u32Helpers": []
+    },
+    "generatedEnums": 3,
+    "generatedFlagHelpers": 20,
+    "generatedStructs": 21,
+    "generatedU32Helpers": 107,
+    "manualOnlyNativeFlagHelpers": [],
+    "manualOnlyU32Helpers": [],
+    "missingEnumsFromCurrent": [],
+    "missingFlagHelpersFromCurrent": [],
+    "missingStructsFromCurrent": [],
+    "missingU32HelpersFromCurrent": []
+  },
+  "schema": 1,
+  "sourceTag": "v29.0.0.0",
+  "summary": {
+    "aliasDrift": 0,
+    "cProcTableDrift": 0,
+    "commonEnums": 54,
+    "constDrift": 0,
+    "currentEnums": 57,
+    "enumDrift": 0,
+    "flagValueDrift": 0,
+    "generatedEnums": 54,
+    "nativeEnums": 3,
+    "nativeFlagValueDrift": 0,
+    "nativeStructDrift": 0,
+    "nativeU32ValueDrift": 0,
+    "procTableDrift": 0,
+    "structDrift": 0,
+    "supportStructDrift": 0,
+    "supportStructs": 2
+  }
+}

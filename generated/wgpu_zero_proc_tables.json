@@ -1,0 +1,494 @@
+{
+  "schema": 1,
+  "sourceTag": "v29.0.0.0",
+  "tables": {
+    "ComputeApi": {
+      "c_struct": "WGPUZeroComputeApi",
+      "clear_fn": "wgpuZeroComputeApiClear",
+      "count_fn": "wgpuZeroComputeApiProcCount",
+      "load_fn": "wgpuZeroLoadComputeApi",
+      "macro": "WGPU_ZERO_COMPUTE_API_PROC_COUNT",
+      "ready_fn": "wgpuZeroComputeApiReady",
+      "slots": [
+        {
+          "cType": "WGPUProcCreateInstance",
+          "name": "createInstance",
+          "symbol": "wgpuCreateInstance",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcInstanceRelease",
+          "name": "instanceRelease",
+          "symbol": "wgpuInstanceRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcInstanceProcessEvents",
+          "name": "instanceProcessEvents",
+          "symbol": "wgpuInstanceProcessEvents",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcInstanceRequestAdapter",
+          "name": "instanceRequestAdapter",
+          "symbol": "wgpuInstanceRequestAdapter",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcInstanceWaitAny",
+          "name": "instanceWaitAny",
+          "symbol": "wgpuInstanceWaitAny",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcAdapterRequestDevice",
+          "name": "adapterRequestDevice",
+          "symbol": "wgpuAdapterRequestDevice",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcAdapterRelease",
+          "name": "adapterRelease",
+          "symbol": "wgpuAdapterRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceGetQueue",
+          "name": "deviceGetQueue",
+          "symbol": "wgpuDeviceGetQueue",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreateBuffer",
+          "name": "deviceCreateBuffer",
+          "symbol": "wgpuDeviceCreateBuffer",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreateShaderModule",
+          "name": "deviceCreateShaderModule",
+          "symbol": "wgpuDeviceCreateShaderModule",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreateBindGroupLayout",
+          "name": "deviceCreateBindGroupLayout",
+          "symbol": "wgpuDeviceCreateBindGroupLayout",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreateBindGroup",
+          "name": "deviceCreateBindGroup",
+          "symbol": "wgpuDeviceCreateBindGroup",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreatePipelineLayout",
+          "name": "deviceCreatePipelineLayout",
+          "symbol": "wgpuDeviceCreatePipelineLayout",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreateComputePipeline",
+          "name": "deviceCreateComputePipeline",
+          "symbol": "wgpuDeviceCreateComputePipeline",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreateCommandEncoder",
+          "name": "deviceCreateCommandEncoder",
+          "symbol": "wgpuDeviceCreateCommandEncoder",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDevicePoll",
+          "name": "devicePoll",
+          "symbol": "wgpuDevicePoll",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceRelease",
+          "name": "deviceRelease",
+          "symbol": "wgpuDeviceRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcQueueWriteBuffer",
+          "name": "queueWriteBuffer",
+          "symbol": "wgpuQueueWriteBuffer",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcQueueSubmit",
+          "name": "queueSubmit",
+          "symbol": "wgpuQueueSubmit",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcQueueRelease",
+          "name": "queueRelease",
+          "symbol": "wgpuQueueRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcBufferMapAsync",
+          "name": "bufferMapAsync",
+          "symbol": "wgpuBufferMapAsync",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcBufferGetConstMappedRange",
+          "name": "bufferGetConstMappedRange",
+          "symbol": "wgpuBufferGetConstMappedRange",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcBufferGetMappedRange",
+          "name": "bufferGetMappedRange",
+          "symbol": "wgpuBufferGetMappedRange",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcBufferUnmap",
+          "name": "bufferUnmap",
+          "symbol": "wgpuBufferUnmap",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcBufferRelease",
+          "name": "bufferRelease",
+          "symbol": "wgpuBufferRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcBindGroupLayoutRelease",
+          "name": "bindGroupLayoutRelease",
+          "symbol": "wgpuBindGroupLayoutRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcBindGroupRelease",
+          "name": "bindGroupRelease",
+          "symbol": "wgpuBindGroupRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcPipelineLayoutRelease",
+          "name": "pipelineLayoutRelease",
+          "symbol": "wgpuPipelineLayoutRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcComputePipelineRelease",
+          "name": "computePipelineRelease",
+          "symbol": "wgpuComputePipelineRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcCommandEncoderBeginComputePass",
+          "name": "commandEncoderBeginComputePass",
+          "symbol": "wgpuCommandEncoderBeginComputePass",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcCommandEncoderCopyBufferToBuffer",
+          "name": "commandEncoderCopyBufferToBuffer",
+          "symbol": "wgpuCommandEncoderCopyBufferToBuffer",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcCommandEncoderFinish",
+          "name": "commandEncoderFinish",
+          "symbol": "wgpuCommandEncoderFinish",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcCommandEncoderRelease",
+          "name": "commandEncoderRelease",
+          "symbol": "wgpuCommandEncoderRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcComputePassEncoderSetPipeline",
+          "name": "computePassEncoderSetPipeline",
+          "symbol": "wgpuComputePassEncoderSetPipeline",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcComputePassEncoderSetBindGroup",
+          "name": "computePassEncoderSetBindGroup",
+          "symbol": "wgpuComputePassEncoderSetBindGroup",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcComputePassEncoderDispatchWorkgroups",
+          "name": "computePassEncoderDispatchWorkgroups",
+          "symbol": "wgpuComputePassEncoderDispatchWorkgroups",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcComputePassEncoderEnd",
+          "name": "computePassEncoderEnd",
+          "symbol": "wgpuComputePassEncoderEnd",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcComputePassEncoderRelease",
+          "name": "computePassEncoderRelease",
+          "symbol": "wgpuComputePassEncoderRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcCommandBufferRelease",
+          "name": "commandBufferRelease",
+          "symbol": "wgpuCommandBufferRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcShaderModuleRelease",
+          "name": "shaderModuleRelease",
+          "symbol": "wgpuShaderModuleRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcGetVersion",
+          "name": "getVersion",
+          "symbol": "wgpuGetVersion",
+          "zeroType": "Proc"
+        }
+      ]
+    },
+    "RenderApi": {
+      "c_struct": "WGPUZeroRenderApi",
+      "clear_fn": "wgpuZeroRenderApiClear",
+      "count_fn": "wgpuZeroRenderApiProcCount",
+      "load_fn": "wgpuZeroLoadRenderApi",
+      "macro": "WGPU_ZERO_RENDER_API_PROC_COUNT",
+      "ready_fn": "wgpuZeroRenderApiReady",
+      "slots": [
+        {
+          "cType": "WGPUProcCreateInstance",
+          "name": "createInstance",
+          "symbol": "wgpuCreateInstance",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcInstanceRelease",
+          "name": "instanceRelease",
+          "symbol": "wgpuInstanceRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcInstanceProcessEvents",
+          "name": "instanceProcessEvents",
+          "symbol": "wgpuInstanceProcessEvents",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcInstanceRequestAdapter",
+          "name": "instanceRequestAdapter",
+          "symbol": "wgpuInstanceRequestAdapter",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcAdapterRequestDevice",
+          "name": "adapterRequestDevice",
+          "symbol": "wgpuAdapterRequestDevice",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcAdapterRelease",
+          "name": "adapterRelease",
+          "symbol": "wgpuAdapterRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceGetQueue",
+          "name": "deviceGetQueue",
+          "symbol": "wgpuDeviceGetQueue",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreateBuffer",
+          "name": "deviceCreateBuffer",
+          "symbol": "wgpuDeviceCreateBuffer",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreateTexture",
+          "name": "deviceCreateTexture",
+          "symbol": "wgpuDeviceCreateTexture",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcTextureCreateView",
+          "name": "textureCreateView",
+          "symbol": "wgpuTextureCreateView",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreateShaderModule",
+          "name": "deviceCreateShaderModule",
+          "symbol": "wgpuDeviceCreateShaderModule",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreatePipelineLayout",
+          "name": "deviceCreatePipelineLayout",
+          "symbol": "wgpuDeviceCreatePipelineLayout",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreateRenderPipeline",
+          "name": "deviceCreateRenderPipeline",
+          "symbol": "wgpuDeviceCreateRenderPipeline",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceCreateCommandEncoder",
+          "name": "deviceCreateCommandEncoder",
+          "symbol": "wgpuDeviceCreateCommandEncoder",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDevicePoll",
+          "name": "devicePoll",
+          "symbol": "wgpuDevicePoll",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcDeviceRelease",
+          "name": "deviceRelease",
+          "symbol": "wgpuDeviceRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcQueueSubmit",
+          "name": "queueSubmit",
+          "symbol": "wgpuQueueSubmit",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcQueueRelease",
+          "name": "queueRelease",
+          "symbol": "wgpuQueueRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcBufferMapAsync",
+          "name": "bufferMapAsync",
+          "symbol": "wgpuBufferMapAsync",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcBufferGetConstMappedRange",
+          "name": "bufferGetConstMappedRange",
+          "symbol": "wgpuBufferGetConstMappedRange",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcBufferUnmap",
+          "name": "bufferUnmap",
+          "symbol": "wgpuBufferUnmap",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcBufferRelease",
+          "name": "bufferRelease",
+          "symbol": "wgpuBufferRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcPipelineLayoutRelease",
+          "name": "pipelineLayoutRelease",
+          "symbol": "wgpuPipelineLayoutRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcRenderPipelineRelease",
+          "name": "renderPipelineRelease",
+          "symbol": "wgpuRenderPipelineRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcTextureRelease",
+          "name": "textureRelease",
+          "symbol": "wgpuTextureRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcTextureViewRelease",
+          "name": "textureViewRelease",
+          "symbol": "wgpuTextureViewRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcCommandEncoderBeginRenderPass",
+          "name": "commandEncoderBeginRenderPass",
+          "symbol": "wgpuCommandEncoderBeginRenderPass",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcCommandEncoderCopyTextureToBuffer",
+          "name": "commandEncoderCopyTextureToBuffer",
+          "symbol": "wgpuCommandEncoderCopyTextureToBuffer",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcCommandEncoderFinish",
+          "name": "commandEncoderFinish",
+          "symbol": "wgpuCommandEncoderFinish",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcCommandEncoderRelease",
+          "name": "commandEncoderRelease",
+          "symbol": "wgpuCommandEncoderRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcRenderPassEncoderSetPipeline",
+          "name": "renderPassEncoderSetPipeline",
+          "symbol": "wgpuRenderPassEncoderSetPipeline",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcRenderPassEncoderDraw",
+          "name": "renderPassEncoderDraw",
+          "symbol": "wgpuRenderPassEncoderDraw",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcRenderPassEncoderEnd",
+          "name": "renderPassEncoderEnd",
+          "symbol": "wgpuRenderPassEncoderEnd",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcRenderPassEncoderRelease",
+          "name": "renderPassEncoderRelease",
+          "symbol": "wgpuRenderPassEncoderRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcCommandBufferRelease",
+          "name": "commandBufferRelease",
+          "symbol": "wgpuCommandBufferRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcShaderModuleRelease",
+          "name": "shaderModuleRelease",
+          "symbol": "wgpuShaderModuleRelease",
+          "zeroType": "Proc"
+        },
+        {
+          "cType": "WGPUProcGetVersion",
+          "name": "getVersion",
+          "symbol": "wgpuGetVersion",
+          "zeroType": "Proc"
+        }
+      ]
+    }
+  }
+}

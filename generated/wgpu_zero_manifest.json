@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "bitflags": 5,
+    "callbacks": 10,
+    "constants": 11,
+    "enums": 54,
+    "functions": 4,
+    "nativeStructs": 21,
+    "objectMethods": 143,
+    "objects": 23,
+    "procTableSlots": 78,
+    "procTables": 2,
+    "structs": 80,
+    "supportStructs": 2
+  },
+  "phase": {
+    "authoritativeLib": "generated from tools/generate_wgpu_zero.py",
+    "generatedZero": "src/lib.0, metadata fragments, native extension fragments, support structs, Zero proc tables, C support types, C proc typedefs, C function declarations, and C proc table loaders",
+    "remainingManualSurfaces": []
+  },
+  "schema": 1,
+  "source": {
+    "metadata": "vendor/wgpu-native-meta/webgpu.yml",
+    "name": "webgpu",
+    "nativeHeader": "vendor/wgpu-native/include/webgpu/wgpu.h",
+    "wgpuNativeTag": "v29.0.0.0"
+  }
+}

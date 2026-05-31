@@ -38,10 +38,23 @@ Check the installed compiler:
 
 ```text
 include/wgpu_zero.h   C ABI facade imported by Zero
+include/wgpu_zero_support_types.h
+                      Generated C support types included by the facade
+include/wgpu_zero_proc_typedefs.h
+                      Generated C proc typedef declarations included by the facade
+include/wgpu_zero_proc_tables.h
+                      Generated C proc table records included by the facade
+include/wgpu_zero_function_decls.h
+                      Generated C function declarations included by the facade
 include/wgpu_zero_shim.h
-c/wgpu_zero_shim.c    C shim that fills the compute proc table
-src/lib.0             Zero aliases, descriptor types, constants, helpers
+c/wgpu_zero_shim.c    Thin C shim entry point
+c/wgpu_zero_proc_table_loaders.inc
+                      Generated C proc table loader implementation
+src/lib.0             Generated Zero public API
 src/main.0            Minimal package check entry point
+vendor/wgpu-native-meta/
+                      Vendored wgpu-native v29 metadata used by the generator
+generated/            Generated metadata bootstrap output
 examples/metadata.0   Standalone C import metadata smoke test
 examples/compute_shader.c
                       Native smoke test that dispatches a WGSL compute shader
@@ -49,6 +62,8 @@ examples/render_cube.c
                       Native smoke test that renders an offscreen cube
 tests/abi_layout.c    C ABI layout checks for selected structs and proc tables
 tools/check.sh        Full Zero/C/ABI validation helper
+tools/generate_wgpu_zero.py
+                      Generates Zero metadata scaffolding from webgpu.yml
 tools/run_compute_shader.sh
                       Build and run the native compute smoke test
 tools/run_render_cube.sh
@@ -125,6 +140,9 @@ The helper runs:
 ~/.zero/bin/zero test .
 ~/.zero/bin/zero check examples/metadata.0
 ~/.zero/bin/zero graph --json .
+tools/generate_wgpu_zero.py --check
+tools/check_migration_audit.py
+generated/lib.webgpu.generated.0 syntax smoke check
 cc -Iinclude -fsyntax-only c/wgpu_zero_shim.c
 cc -Iinclude -fsyntax-only examples/compute_shader.c
 cc -Iinclude -fsyntax-only examples/render_cube.c
@@ -160,6 +178,41 @@ WGPU_NATIVE_LIB_DIR=/path/to/wgpu-native/lib tools/run_compute_shader.sh
 ```
 
 `tools/run_compute_shader.sh` automatically uses `$HOME/.local/share/wgpu-cpu-backend/lvp_icd.local.json` when it exists and `VK_ICD_FILENAMES` is not already set.
+
+## Generation
+
+The binding surface is generated. `vendor/wgpu-native-meta/webgpu.yml` is the pinned upstream metadata source for `wgpu-native` `v29.0.0.0`; `tools/generate_wgpu_zero.py` reads it plus the vendored `webgpu.h`/`wgpu.h` headers and emits:
+
+```text
+src/lib.0
+generated/lib.webgpu.generated.0
+generated/lib.wgpu_native.generated.0
+generated/lib.wgpu_zero.support.generated.0
+generated/lib.wgpu_zero.proc_tables.generated.0
+include/wgpu_zero_support_types.h
+include/wgpu_zero_proc_typedefs.h
+include/wgpu_zero_proc_tables.h
+include/wgpu_zero_function_decls.h
+c/wgpu_zero_proc_table_loaders.inc
+generated/migration_audit.json
+generated/wgpu_zero_manifest.json
+```
+
+Regenerate after updating the metadata:
+
+```sh
+tools/generate_wgpu_zero.py
+```
+
+Check that committed generated output is current:
+
+```sh
+tools/generate_wgpu_zero.py --check
+```
+
+`src/lib.0` is the generated package API consumed by `use lib`. `generated/lib.webgpu.generated.0`, `generated/lib.wgpu_native.generated.0`, `generated/lib.wgpu_zero.support.generated.0`, and `generated/lib.wgpu_zero.proc_tables.generated.0` are the source fragments used to build it. The native fragment is generated from `vendor/wgpu-native/include/webgpu/wgpu.h` and covers native-only constants, native enum values, native bitflag helpers, compatibility helper values, and native extension structs such as `InstanceExtras`, `NativeLimits`, `ShaderSourceGLSL`, report records, and surface/pipeline extras. `include/wgpu_zero_support_types.h` provides generated C support types; `include/wgpu_zero_proc_typedefs.h` is generated from vendored `webgpu.h`/`wgpu.h` declarations and provides the C `WGPUProc*` typedef declarations included by `include/wgpu_zero.h`. `include/wgpu_zero_proc_tables.h` is generated from the same table contract and provides the C `WGPUZeroComputeApi` and `WGPUZeroRenderApi` records. `include/wgpu_zero_function_decls.h` is generated from the same vendored headers and provides the public `wgpu*` C declarations; `c/wgpu_zero_proc_table_loaders.inc` provides the generated count, clear, ready, and load implementations included by `c/wgpu_zero_shim.c`. `generated/wgpu_zero_proc_tables.json` records the corresponding C proc-table field/type/symbol contract. `generated/migration_audit.json` verifies that the generated public API and C facade have no missing, manual-only, or drifted surfaces.
+
+The generated Zero files cover opaque handles, sentinel constants, standard enums, standard enum helpers, standard bitflag helpers, standard callback-info records, standard struct records, default constructors, native extension constants/flags/enums, native extension structs, local support structs, Zero proc table records, C support types, C proc typedefs, C function declarations, and C proc table loaders. `tools/check.sh` verifies that generated output is current and syntactically valid, then builds and runs the native compute and render smoke tests when `libwgpu_native` is available.
 
 ## Current ABI Surface
 

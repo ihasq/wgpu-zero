@@ -27,6 +27,21 @@ STATIC_ASSERT("WGPUInstanceExtras.backends follows chain",
 STATIC_ASSERT("WGPUInstanceExtras.flags follows backends",
               offsetof(WGPUInstanceExtras, flags) >
                   offsetof(WGPUInstanceExtras, backends));
+STATIC_ASSERT("WGPUNativeLimits.maxImmediateSize follows chain",
+              offsetof(WGPUNativeLimits, maxImmediateSize) >=
+                  sizeof(WGPUChainedStruct));
+STATIC_ASSERT("WGPUNativeLimits.maxNonSamplerBindings follows immediate size",
+              offsetof(WGPUNativeLimits, maxNonSamplerBindings) >
+                  offsetof(WGPUNativeLimits, maxImmediateSize));
+STATIC_ASSERT("WGPUNativeLimits.maxBindingArrayElements follows non-sampler limit",
+              offsetof(WGPUNativeLimits, maxBindingArrayElementsPerShaderStage) >
+                  offsetof(WGPUNativeLimits, maxNonSamplerBindings));
+STATIC_ASSERT("WGPUAdapterInfo.subgroupMinSize follows device id",
+              offsetof(WGPUAdapterInfo, subgroupMinSize) >
+                  offsetof(WGPUAdapterInfo, deviceID));
+STATIC_ASSERT("WGPUAdapterInfo.subgroupMaxSize follows subgroup min",
+              offsetof(WGPUAdapterInfo, subgroupMaxSize) >
+                  offsetof(WGPUAdapterInfo, subgroupMinSize));
 STATIC_ASSERT("WGPUBindGroupLayoutEntry.buffer follows binding metadata",
               offsetof(WGPUBindGroupLayoutEntry, buffer) >
                   offsetof(WGPUBindGroupLayoutEntry, bindingArraySize));

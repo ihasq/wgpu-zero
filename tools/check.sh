@@ -15,6 +15,23 @@ cd "$ROOT_DIR"
 "$ZERO_BIN" check examples/metadata.0
 "$ZERO_BIN" graph --json . >/tmp/wgpu-zero-graph.json
 
+tools/generate_wgpu_zero.py --check
+tools/check_migration_audit.py
+GENERATED_SMOKE=${GENERATED_SMOKE:-/tmp/wgpu-zero-generated-smoke.0}
+{
+  cat generated/lib.webgpu.generated.0
+  cat generated/lib.wgpu_native.generated.0
+  cat generated/lib.wgpu_zero.support.generated.0
+  cat generated/lib.wgpu_zero.proc_tables.generated.0
+  printf '%s\n' ''
+  printf '%s\n' 'pub fn main(world: World) -> Void raises {'
+  printf '%s\n' '    if nullHandle == 0_usize && textureUsageRenderAttachment() == 16_u64 && nativeTextureFormatP010() == 196616_u32 && instanceBackendPrimary() == 45_u64 && computeApiProcCount() == 41_usize && renderApiProcCount() == 37_usize {'
+  printf '%s\n' '        check world.out.write("wgpu-zero generated metadata ok\n")'
+  printf '%s\n' '    }'
+  printf '%s\n' '}'
+} >"$GENERATED_SMOKE"
+"$ZERO_BIN" check "$GENERATED_SMOKE"
+
 "$CC" -Iinclude -fsyntax-only c/wgpu_zero_shim.c
 "$CC" -Iinclude -fsyntax-only examples/compute_shader.c
 "$CC" -Iinclude -fsyntax-only examples/render_cube.c
