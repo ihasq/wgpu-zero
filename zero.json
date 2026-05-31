@@ -30,6 +30,6 @@
   },
   "docs": {
     "readme": "README.md",
-    "examples": ["examples/metadata.0"]
+    "examples": ["examples/metadata.0", "examples/compute_shader.c", "examples/render_cube.c"]
   }
 }

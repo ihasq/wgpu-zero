@@ -6,12 +6,29 @@ pub alias Adapter = Handle
 pub alias Device = Handle
 pub alias Queue = Handle
 pub alias Buffer = Handle
+pub alias BindGroup = Handle
+pub alias BindGroupLayout = Handle
+pub alias CommandBuffer = Handle
+pub alias CommandEncoder = Handle
+pub alias ComputePassEncoder = Handle
+pub alias ComputePipeline = Handle
+pub alias ExternalTexture = Handle
+pub alias PipelineLayout = Handle
+pub alias QuerySet = Handle
+pub alias RenderPassEncoder = Handle
+pub alias RenderBundle = Handle
+pub alias RenderBundleEncoder = Handle
+pub alias RenderPipeline = Handle
+pub alias Sampler = Handle
 pub alias Texture = Handle
 pub alias TextureView = Handle
 pub alias ShaderModule = Handle
 pub alias Surface = Handle
 pub alias Flags = u64
 pub alias Bool32 = u32
+pub alias FutureId = u64
+pub alias SubmissionIndex = u64
+pub alias Proc = usize
 
 pub const false32: Bool32 = 0_u32
 pub const true32: Bool32 = 1_u32
@@ -36,12 +53,151 @@ pub enum PowerPreference : u32 {
     highPerformance,
 }
 
+pub enum BackendType : u32 {
+    undefined,
+    nullBackend,
+    webGPU,
+    d3d11,
+    d3d12,
+    metal,
+    vulkan,
+    openGL,
+    openGLES,
+}
+
+pub enum FeatureLevel : u32 {
+    undefined,
+    compatibility,
+    core,
+}
+
+pub enum InstanceFeatureName : u32 {
+    timedWaitAny,
+    shaderSourceSPIRV,
+    multipleDevicesPerAdapter,
+}
+
+pub enum WGSLLanguageFeatureName : u32 {
+    readonlyAndReadwriteStorageTextures,
+    packed4x8IntegerDotProduct,
+    unrestrictedPointerParameters,
+    pointerCompositeAccess,
+    uniformBufferStandardLayout,
+    subgroupId,
+    textureAndSamplerLet,
+    subgroupUniformity,
+    textureFormatsTier1,
+    linearIndexing,
+}
+
+pub enum AdapterType : u32 {
+    discreteGPU,
+    integratedGPU,
+    cpu,
+    unknown,
+}
+
+pub enum CallbackMode : u32 {
+    waitAnyOnly,
+    allowProcessEvents,
+    allowSpontaneous,
+}
+
+pub enum CompareFunction : u32 {
+    undefined,
+    never,
+    less,
+    equal,
+    lessEqual,
+    greater,
+    notEqual,
+    greaterEqual,
+    always,
+}
+
+pub enum CompilationInfoRequestStatus : u32 {
+    success,
+    callbackCancelled,
+}
+
+pub enum CompilationMessageType : u32 {
+    error,
+    warning,
+    info,
+}
+
+pub enum RequestAdapterStatus : u32 {
+    success,
+    callbackCancelled,
+    unavailable,
+    error,
+}
+
+pub enum RequestDeviceStatus : u32 {
+    success,
+    callbackCancelled,
+    error,
+}
+
+pub enum WaitStatus : u32 {
+    success,
+    timedOut,
+    error,
+}
+
+pub enum BufferMapState : u32 {
+    unmapped,
+    pending,
+    mapped,
+}
+
+pub enum MapAsyncStatus : u32 {
+    success,
+    callbackCancelled,
+    error,
+    aborted,
+}
+
+pub enum ErrorFilter : u32 {
+    validation,
+    outOfMemory,
+    internal,
+}
+
+pub enum ErrorType : u32 {
+    noError,
+    validation,
+    outOfMemory,
+    internal,
+    unknown,
+}
+
+pub enum PopErrorScopeStatus : u32 {
+    success,
+    callbackCancelled,
+    error,
+}
+
+pub enum QueueWorkDoneStatus : u32 {
+    success,
+    callbackCancelled,
+    error,
+}
+
+pub enum OptionalBool : u32 {
+    optionalFalse,
+    optionalTrue,
+    optionalUndefined,
+}
+
 pub enum TextureFormat : u32 {
     undefined,
     r8Unorm,
     r8Snorm,
     r8Uint,
     r8Sint,
+    r16Unorm,
+    r16Snorm,
     r16Uint,
     r16Sint,
     r16Float,
@@ -52,6 +208,8 @@ pub enum TextureFormat : u32 {
     r32Float,
     r32Uint,
     r32Sint,
+    rg16Unorm,
+    rg16Snorm,
     rg16Uint,
     rg16Sint,
     rg16Float,
@@ -62,9 +220,346 @@ pub enum TextureFormat : u32 {
     rgba8Sint,
     bgra8Unorm,
     bgra8UnormSrgb,
+    rgb10A2Uint,
+    rgb10A2Unorm,
+    rg11B10Ufloat,
+    rgb9E5Ufloat,
+    rg32Float,
+    rg32Uint,
+    rg32Sint,
+    rgba16Unorm,
+    rgba16Snorm,
+    rgba16Uint,
+    rgba16Sint,
+    rgba16Float,
+    rgba32Float,
+    rgba32Uint,
+    rgba32Sint,
+    stencil8,
+    depth16Unorm,
     depth24Plus,
     depth24PlusStencil8,
     depth32Float,
+    depth32FloatStencil8,
+    bc1RGBAUnorm,
+    bc1RGBAUnormSrgb,
+    bc2RGBAUnorm,
+    bc2RGBAUnormSrgb,
+    bc3RGBAUnorm,
+    bc3RGBAUnormSrgb,
+    bc4RUnorm,
+    bc4RSnorm,
+    bc5RGUnorm,
+    bc5RGSnorm,
+    bc6HRGBUfloat,
+    bc6HRGBFloat,
+    bc7RGBAUnorm,
+    bc7RGBAUnormSrgb,
+    etc2RGB8Unorm,
+    etc2RGB8UnormSrgb,
+    etc2RGB8A1Unorm,
+    etc2RGB8A1UnormSrgb,
+    etc2RGBA8Unorm,
+    etc2RGBA8UnormSrgb,
+    eacr11Unorm,
+    eacr11Snorm,
+    eacrg11Unorm,
+    eacrg11Snorm,
+    astc4x4Unorm,
+    astc4x4UnormSrgb,
+    astc5x4Unorm,
+    astc5x4UnormSrgb,
+    astc5x5Unorm,
+    astc5x5UnormSrgb,
+    astc6x5Unorm,
+    astc6x5UnormSrgb,
+    astc6x6Unorm,
+    astc6x6UnormSrgb,
+    astc8x5Unorm,
+    astc8x5UnormSrgb,
+    astc8x6Unorm,
+    astc8x6UnormSrgb,
+    astc8x8Unorm,
+    astc8x8UnormSrgb,
+    astc10x5Unorm,
+    astc10x5UnormSrgb,
+    astc10x6Unorm,
+    astc10x6UnormSrgb,
+    astc10x8Unorm,
+    astc10x8UnormSrgb,
+    astc10x10Unorm,
+    astc10x10UnormSrgb,
+    astc12x10Unorm,
+    astc12x10UnormSrgb,
+    astc12x12Unorm,
+    astc12x12UnormSrgb,
+}
+
+pub enum TextureDimension : u32 {
+    undefined,
+    d1,
+    d2,
+    d3,
+}
+
+pub enum TextureViewDimension : u32 {
+    undefined,
+    d1,
+    d2,
+    d2Array,
+    cube,
+    cubeArray,
+    d3,
+}
+
+pub enum TextureAspect : u32 {
+    undefined,
+    all,
+    stencilOnly,
+    depthOnly,
+}
+
+pub enum LoadOp : u32 {
+    undefined,
+    load,
+    clear,
+}
+
+pub enum StoreOp : u32 {
+    undefined,
+    store,
+    discard,
+}
+
+pub enum StencilOperation : u32 {
+    undefined,
+    keep,
+    zero,
+    replace,
+    invert,
+    incrementClamp,
+    decrementClamp,
+    incrementWrap,
+    decrementWrap,
+}
+
+pub enum PrimitiveTopology : u32 {
+    undefined,
+    pointList,
+    lineList,
+    lineStrip,
+    triangleList,
+    triangleStrip,
+}
+
+pub enum IndexFormat : u32 {
+    undefined,
+    uint16,
+    uint32,
+}
+
+pub enum FrontFace : u32 {
+    undefined,
+    ccw,
+    cw,
+}
+
+pub enum CullMode : u32 {
+    undefined,
+    none,
+    front,
+    back,
+}
+
+pub enum BlendFactor : u32 {
+    undefined,
+    zero,
+    one,
+    src,
+    oneMinusSrc,
+    srcAlpha,
+    oneMinusSrcAlpha,
+    dst,
+    oneMinusDst,
+    dstAlpha,
+    oneMinusDstAlpha,
+}
+
+pub enum BlendOperation : u32 {
+    undefined,
+    add,
+    subtract,
+    reverseSubtract,
+    min,
+    max,
+}
+
+pub enum AddressMode : u32 {
+    undefined,
+    clampToEdge,
+    repeat,
+    mirrorRepeat,
+}
+
+pub enum BufferBindingType : u32 {
+    bindingNotUsed,
+    undefined,
+    uniform,
+    storage,
+    readOnlyStorage,
+}
+
+pub enum FilterMode : u32 {
+    undefined,
+    nearest,
+    linear,
+}
+
+pub enum MipmapFilterMode : u32 {
+    undefined,
+    nearest,
+    linear,
+}
+
+pub enum SamplerBindingType : u32 {
+    bindingNotUsed,
+    undefined,
+    filtering,
+    nonFiltering,
+    comparison,
+}
+
+pub enum StorageTextureAccess : u32 {
+    bindingNotUsed,
+    undefined,
+    writeOnly,
+    readOnly,
+    readWrite,
+}
+
+pub enum TextureSampleType : u32 {
+    bindingNotUsed,
+    undefined,
+    float,
+    unfilterableFloat,
+    depth,
+    sint,
+    uint,
+}
+
+pub enum VertexFormat : u32 {
+    undefined,
+    uint8,
+    uint8x2,
+    uint8x4,
+    sint8,
+    sint8x2,
+    sint8x4,
+    unorm8,
+    unorm8x2,
+    unorm8x4,
+    snorm8,
+    snorm8x2,
+    snorm8x4,
+    uint16,
+    uint16x2,
+    uint16x4,
+    sint16,
+    sint16x2,
+    sint16x4,
+    unorm16,
+    unorm16x2,
+    unorm16x4,
+    snorm16,
+    snorm16x2,
+    snorm16x4,
+    float16,
+    float16x2,
+    float16x4,
+    float32,
+    float32x2,
+    float32x3,
+    float32x4,
+    uint32,
+    uint32x2,
+    uint32x3,
+    uint32x4,
+    sint32,
+    sint32x2,
+    sint32x3,
+    sint32x4,
+    unorm10_10_10_2,
+    unorm8x4BGRA,
+}
+
+pub enum VertexStepMode : u32 {
+    undefined,
+    vertex,
+    instance,
+}
+
+pub enum CompositeAlphaMode : u32 {
+    auto,
+    opaque,
+    premultiplied,
+    unpremultiplied,
+    inherit,
+}
+
+pub enum ComponentSwizzle : u32 {
+    undefined,
+    zero,
+    one,
+    r,
+    g,
+    b,
+    a,
+}
+
+pub enum CreatePipelineAsyncStatus : u32 {
+    success,
+    callbackCancelled,
+    validationError,
+    internalError,
+}
+
+pub enum PresentMode : u32 {
+    undefined,
+    fifo,
+    fifoRelaxed,
+    immediate,
+    mailbox,
+}
+
+pub enum QueryType : u32 {
+    undefined,
+    occlusion,
+    timestamp,
+}
+
+pub enum PipelineStatisticName : u32 {
+    vertexShaderInvocations,
+    clipperInvocations,
+    clipperPrimitivesOut,
+    fragmentShaderInvocations,
+    computeShaderInvocations,
+}
+
+pub enum PolygonMode : u32 {
+    fill,
+    line,
+    point,
+}
+
+pub enum SurfaceGetCurrentTextureStatus : u32 {
+    undefined,
+    successOptimal,
+    successSuboptimal,
+    timeout,
+    outdated,
+    lost,
+    error,
+    nativeOccluded,
 }
 
 pub extern type StringView {
@@ -77,15 +572,137 @@ pub extern type ChainedStruct {
     sType: u32,
 }
 
+pub extern type Color {
+    r: f64,
+    g: f64,
+    b: f64,
+    a: f64,
+}
+
+pub extern type Extent3D {
+    width: u32,
+    height: u32,
+    depthOrArrayLayers: u32,
+}
+
+pub extern type Origin3D {
+    x: u32,
+    y: u32,
+    z: u32,
+}
+
+pub extern type Future {
+    id: u64,
+}
+
+pub type FutureWaitInfo {
+    future: Future,
+    completed: u32,
+}
+
+pub type SupportedFeatures {
+    featureCount: usize,
+    features: usize,
+}
+
+pub type SupportedInstanceFeatures {
+    featureCount: usize,
+    features: usize,
+}
+
+pub type SupportedWGSLLanguageFeatures {
+    featureCount: usize,
+    features: usize,
+}
+
+pub type InstanceLimits {
+    nextInChain: usize,
+    timedWaitAnyMaxCount: usize,
+}
+
+pub type Limits {
+    nextInChain: usize,
+    maxTextureDimension1D: u32,
+    maxTextureDimension2D: u32,
+    maxTextureDimension3D: u32,
+    maxTextureArrayLayers: u32,
+    maxBindGroups: u32,
+    maxBindGroupsPlusVertexBuffers: u32,
+    maxBindingsPerBindGroup: u32,
+    maxDynamicUniformBuffersPerPipelineLayout: u32,
+    maxDynamicStorageBuffersPerPipelineLayout: u32,
+    maxSampledTexturesPerShaderStage: u32,
+    maxSamplersPerShaderStage: u32,
+    maxStorageBuffersPerShaderStage: u32,
+    maxStorageTexturesPerShaderStage: u32,
+    maxUniformBuffersPerShaderStage: u32,
+    maxUniformBufferBindingSize: u64,
+    maxStorageBufferBindingSize: u64,
+    minUniformBufferOffsetAlignment: u32,
+    minStorageBufferOffsetAlignment: u32,
+    maxVertexBuffers: u32,
+    maxBufferSize: u64,
+    maxVertexAttributes: u32,
+    maxVertexBufferArrayStride: u32,
+    maxInterStageShaderVariables: u32,
+    maxColorAttachments: u32,
+    maxColorAttachmentBytesPerSample: u32,
+    maxComputeWorkgroupStorageSize: u32,
+    maxComputeInvocationsPerWorkgroup: u32,
+    maxComputeWorkgroupSizeX: u32,
+    maxComputeWorkgroupSizeY: u32,
+    maxComputeWorkgroupSizeZ: u32,
+    maxComputeWorkgroupsPerDimension: u32,
+    maxImmediateSize: u32,
+}
+
+pub type CompatibilityModeLimits {
+    chain: ChainedStruct,
+    maxStorageBuffersInVertexStage: u32,
+    maxStorageTexturesInVertexStage: u32,
+    maxStorageBuffersInFragmentStage: u32,
+    maxStorageTexturesInFragmentStage: u32,
+}
+
+pub type NativeLimits {
+    chain: ChainedStruct,
+    maxNonSamplerBindings: u32,
+    maxBindingArrayElementsPerShaderStage: u32,
+    maxBindingArraySamplerElementsPerShaderStage: u32,
+    maxMultiviewViewCount: u32,
+}
+
+pub type AdapterInfo {
+    nextInChain: usize,
+    vendor: StringView,
+    architecture: StringView,
+    device: StringView,
+    description: StringView,
+    backendType: u32,
+    adapterType: u32,
+    vendorID: u32,
+    deviceID: u32,
+}
+
 pub extern type InstanceDescriptor {
     nextInChain: usize,
+    requiredFeatureCount: usize,
+    requiredFeatures: usize,
+    requiredLimits: usize,
 }
 
 pub extern type RequestAdapterOptions {
     nextInChain: usize,
-    compatibleSurface: usize,
+    featureLevel: u32,
     powerPreference: u32,
     forceFallbackAdapter: u32,
+    backendType: u32,
+    compatibleSurface: usize,
+}
+
+pub type RequestAdapterWebXROptions {
+    chain: ChainedStruct,
+    xrCompatible: u32,
 }
 
 pub type BufferDescriptor {
@@ -96,10 +713,806 @@ pub type BufferDescriptor {
     mappedAtCreation: u32,
 }
 
+pub type BufferMapCallbackInfo {
+    nextInChain: usize,
+    mode: u32,
+    callback: usize,
+    userdata1: usize,
+    userdata2: usize,
+}
+
+pub type CompilationInfoCallbackInfo {
+    nextInChain: usize,
+    mode: u32,
+    callback: usize,
+    userdata1: usize,
+    userdata2: usize,
+}
+
+pub type CreateComputePipelineAsyncCallbackInfo {
+    nextInChain: usize,
+    mode: u32,
+    callback: usize,
+    userdata1: usize,
+    userdata2: usize,
+}
+
+pub type CreateRenderPipelineAsyncCallbackInfo {
+    nextInChain: usize,
+    mode: u32,
+    callback: usize,
+    userdata1: usize,
+    userdata2: usize,
+}
+
+pub type PopErrorScopeCallbackInfo {
+    nextInChain: usize,
+    mode: u32,
+    callback: usize,
+    userdata1: usize,
+    userdata2: usize,
+}
+
+pub type QueueWorkDoneCallbackInfo {
+    nextInChain: usize,
+    mode: u32,
+    callback: usize,
+    userdata1: usize,
+    userdata2: usize,
+}
+
+pub type QueueDescriptor {
+    nextInChain: usize,
+    label: StringView,
+}
+
+pub type RenderBundleDescriptor {
+    nextInChain: usize,
+    label: StringView,
+}
+
+pub type RenderBundleEncoderDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    colorFormatCount: usize,
+    colorFormats: usize,
+    depthStencilFormat: u32,
+    sampleCount: u32,
+    depthReadOnly: u32,
+    stencilReadOnly: u32,
+}
+
+pub type CallbackInfo {
+    nextInChain: usize,
+    mode: u32,
+    callback: usize,
+    userdata1: usize,
+    userdata2: usize,
+}
+
+pub type DeviceLostCallbackInfo {
+    nextInChain: usize,
+    mode: u32,
+    callback: usize,
+    userdata1: usize,
+    userdata2: usize,
+}
+
+pub type UncapturedErrorCallbackInfo {
+    nextInChain: usize,
+    callback: usize,
+    userdata1: usize,
+    userdata2: usize,
+}
+
+pub type DeviceDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    requiredFeatureCount: usize,
+    requiredFeatures: usize,
+    requiredLimits: usize,
+    defaultQueue: QueueDescriptor,
+    deviceLostCallbackInfo: DeviceLostCallbackInfo,
+    uncapturedErrorCallbackInfo: UncapturedErrorCallbackInfo,
+}
+
+pub type DeviceExtras {
+    chain: ChainedStruct,
+    tracePath: StringView,
+}
+
+pub type BufferBindingLayout {
+    nextInChain: usize,
+    bindingType: u32,
+    hasDynamicOffset: u32,
+    minBindingSize: u64,
+}
+
+pub type SamplerBindingLayout {
+    nextInChain: usize,
+    bindingType: u32,
+}
+
+pub type TextureBindingLayout {
+    nextInChain: usize,
+    sampleType: u32,
+    viewDimension: u32,
+    multisampled: u32,
+}
+
+pub type StorageTextureBindingLayout {
+    nextInChain: usize,
+    access: u32,
+    format: u32,
+    viewDimension: u32,
+}
+
+pub type BindGroupLayoutEntry {
+    nextInChain: usize,
+    binding: u32,
+    visibility: u64,
+    bindingArraySize: u32,
+    buffer: BufferBindingLayout,
+    sampler: SamplerBindingLayout,
+    texture: TextureBindingLayout,
+    storageTexture: StorageTextureBindingLayout,
+}
+
+pub type BindGroupLayoutEntryExtras {
+    chain: ChainedStruct,
+    count: u32,
+}
+
+pub type ExternalTextureBindingLayout {
+    chain: ChainedStruct,
+}
+
+pub type TextureBindingViewDimension {
+    chain: ChainedStruct,
+    textureBindingViewDimension: u32,
+}
+
+pub type BindGroupLayoutDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    entryCount: usize,
+    entries: usize,
+}
+
+pub type BindGroupEntry {
+    nextInChain: usize,
+    binding: u32,
+    buffer: Buffer,
+    offset: u64,
+    size: u64,
+    sampler: Sampler,
+    textureView: TextureView,
+}
+
+pub type BindGroupEntryExtras {
+    chain: ChainedStruct,
+    buffers: usize,
+    bufferCount: usize,
+    samplers: usize,
+    samplerCount: usize,
+    textureViews: usize,
+    textureViewCount: usize,
+}
+
+pub type ExternalTextureBindingEntry {
+    chain: ChainedStruct,
+    externalTexture: ExternalTexture,
+}
+
+pub type BindGroupDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    layout: BindGroupLayout,
+    entryCount: usize,
+    entries: usize,
+}
+
+pub type PipelineLayoutDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    bindGroupLayoutCount: usize,
+    bindGroupLayouts: usize,
+    immediateSize: u32,
+}
+
+pub type PipelineLayoutExtras {
+    chain: ChainedStruct,
+    immediateDataSize: u32,
+}
+
+pub type SamplerDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    addressModeU: u32,
+    addressModeV: u32,
+    addressModeW: u32,
+    magFilter: u32,
+    minFilter: u32,
+    mipmapFilter: u32,
+    lodMinClamp: f32,
+    lodMaxClamp: f32,
+    compare: u32,
+    maxAnisotropy: u16,
+}
+
+pub type TextureDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    usage: u64,
+    dimension: u32,
+    size: Extent3D,
+    format: u32,
+    mipLevelCount: u32,
+    sampleCount: u32,
+    viewFormatCount: usize,
+    viewFormats: usize,
+}
+
+pub type TextureViewDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    format: u32,
+    dimension: u32,
+    baseMipLevel: u32,
+    mipLevelCount: u32,
+    baseArrayLayer: u32,
+    arrayLayerCount: u32,
+    aspect: u32,
+    usage: u64,
+}
+
+pub type ImageSubresourceRange {
+    aspect: u32,
+    baseMipLevel: u32,
+    mipLevelCount: u32,
+    baseArrayLayer: u32,
+    arrayLayerCount: u32,
+}
+
+pub type TextureComponentSwizzle {
+    r: u32,
+    g: u32,
+    b: u32,
+    a: u32,
+}
+
+pub type TextureComponentSwizzleDescriptor {
+    chain: ChainedStruct,
+    swizzle: TextureComponentSwizzle,
+}
+
+pub type QuerySetDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    queryType: u32,
+    count: u32,
+}
+
+pub type QuerySetDescriptorExtras {
+    chain: ChainedStruct,
+    pipelineStatistics: usize,
+    pipelineStatisticCount: usize,
+}
+
+pub type PassTimestampWrites {
+    nextInChain: usize,
+    querySet: QuerySet,
+    beginningOfPassWriteIndex: u32,
+    endOfPassWriteIndex: u32,
+}
+
+pub type SurfaceDescriptor {
+    nextInChain: usize,
+    label: StringView,
+}
+
+pub type SurfaceCapabilities {
+    nextInChain: usize,
+    usages: u64,
+    formatCount: usize,
+    formats: usize,
+    presentModeCount: usize,
+    presentModes: usize,
+    alphaModeCount: usize,
+    alphaModes: usize,
+}
+
+pub type SurfaceConfiguration {
+    nextInChain: usize,
+    device: Device,
+    format: u32,
+    usage: u64,
+    width: u32,
+    height: u32,
+    viewFormatCount: usize,
+    viewFormats: usize,
+    alphaMode: u32,
+    presentMode: u32,
+}
+
+pub type SurfaceConfigurationExtras {
+    chain: ChainedStruct,
+    desiredMaximumFrameLatency: u32,
+}
+
+pub type SurfaceColorManagement {
+    chain: ChainedStruct,
+    colorSpace: u32,
+    toneMappingMode: u32,
+}
+
+pub type SurfaceSourceAndroidNativeWindow {
+    chain: ChainedStruct,
+    window: usize,
+}
+
+pub type SurfaceSourceMetalLayer {
+    chain: ChainedStruct,
+    layer: usize,
+}
+
+pub type SurfaceSourceWaylandSurface {
+    chain: ChainedStruct,
+    display: usize,
+    surface: usize,
+}
+
+pub type SurfaceSourceWindowsHWND {
+    chain: ChainedStruct,
+    hinstance: usize,
+    hwnd: usize,
+}
+
+pub type SurfaceSourceXCBWindow {
+    chain: ChainedStruct,
+    connection: usize,
+    window: u32,
+}
+
+pub type SurfaceSourceXlibWindow {
+    chain: ChainedStruct,
+    display: usize,
+    window: u64,
+}
+
+pub type SurfaceSourceSwapChainPanel {
+    chain: ChainedStruct,
+    panelNative: usize,
+}
+
+pub type SurfaceTexture {
+    nextInChain: usize,
+    texture: Texture,
+    status: u32,
+}
+
+pub type TexelCopyBufferLayout {
+    offset: u64,
+    bytesPerRow: u32,
+    rowsPerImage: u32,
+}
+
+pub type TexelCopyBufferInfo {
+    layout: TexelCopyBufferLayout,
+    buffer: Buffer,
+}
+
+pub type TexelCopyTextureInfo {
+    texture: Texture,
+    mipLevel: u32,
+    origin: Origin3D,
+    aspect: u32,
+}
+
+pub type ShaderSourceWGSL {
+    chain: ChainedStruct,
+    code: StringView,
+}
+
+pub type ShaderSourceSPIRV {
+    chain: ChainedStruct,
+    codeSize: u32,
+    code: usize,
+}
+
+pub type ShaderDefine {
+    name: StringView,
+    value: StringView,
+}
+
+pub type ShaderSourceGLSL {
+    chain: ChainedStruct,
+    stage: u64,
+    code: StringView,
+    defineCount: u32,
+    defines: usize,
+}
+
+pub type ShaderModuleDescriptor {
+    nextInChain: usize,
+    label: StringView,
+}
+
+pub type ShaderModuleDescriptorSpirV {
+    label: StringView,
+    sourceSize: u32,
+    source: usize,
+}
+
+pub type RegistryReport {
+    numAllocated: usize,
+    numKeptFromUser: usize,
+    numReleasedFromUser: usize,
+    elementSize: usize,
+}
+
+pub type HubReport {
+    adapters: RegistryReport,
+    devices: RegistryReport,
+    queues: RegistryReport,
+    pipelineLayouts: RegistryReport,
+    shaderModules: RegistryReport,
+    bindGroupLayouts: RegistryReport,
+    bindGroups: RegistryReport,
+    commandBuffers: RegistryReport,
+    renderBundles: RegistryReport,
+    renderPipelines: RegistryReport,
+    computePipelines: RegistryReport,
+    pipelineCaches: RegistryReport,
+    querySets: RegistryReport,
+    buffers: RegistryReport,
+    textures: RegistryReport,
+    textureViews: RegistryReport,
+    samplers: RegistryReport,
+}
+
+pub type GlobalReport {
+    surfaces: RegistryReport,
+    hub: HubReport,
+}
+
+pub type InstanceEnumerateAdapterOptions {
+    nextInChain: usize,
+    backends: u64,
+}
+
+pub type CommandBufferDescriptor {
+    nextInChain: usize,
+    label: StringView,
+}
+
+pub type CommandEncoderDescriptor {
+    nextInChain: usize,
+    label: StringView,
+}
+
+pub type BlendComponent {
+    operation: u32,
+    srcFactor: u32,
+    dstFactor: u32,
+}
+
+pub type BlendState {
+    color: BlendComponent,
+    alpha: BlendComponent,
+}
+
+pub type CompilationMessage {
+    nextInChain: usize,
+    message: StringView,
+    messageType: u32,
+    lineNum: u64,
+    linePos: u64,
+    offset: u64,
+    length: u64,
+}
+
+pub type CompilationInfo {
+    nextInChain: usize,
+    messageCount: usize,
+    messages: usize,
+}
+
+pub type ConstantEntry {
+    nextInChain: usize,
+    key: StringView,
+    value: f64,
+}
+
+pub type StencilFaceState {
+    compare: u32,
+    failOp: u32,
+    depthFailOp: u32,
+    passOp: u32,
+}
+
+pub type DepthStencilState {
+    nextInChain: usize,
+    format: u32,
+    depthWriteEnabled: u32,
+    depthCompare: u32,
+    stencilFront: StencilFaceState,
+    stencilBack: StencilFaceState,
+    stencilReadMask: u32,
+    stencilWriteMask: u32,
+    depthBias: i32,
+    depthBiasSlopeScale: f32,
+    depthBiasClamp: f32,
+}
+
+pub type VertexAttribute {
+    nextInChain: usize,
+    format: u32,
+    offset: u64,
+    shaderLocation: u32,
+}
+
+pub type VertexBufferLayout {
+    nextInChain: usize,
+    stepMode: u32,
+    arrayStride: u64,
+    attributeCount: usize,
+    attributes: usize,
+}
+
+pub type ColorTargetState {
+    nextInChain: usize,
+    format: u32,
+    blend: usize,
+    writeMask: u64,
+}
+
+pub type PrimitiveState {
+    nextInChain: usize,
+    topology: u32,
+    stripIndexFormat: u32,
+    frontFace: u32,
+    cullMode: u32,
+    unclippedDepth: u32,
+}
+
+pub type PrimitiveStateExtras {
+    chain: ChainedStruct,
+    polygonMode: u32,
+    conservative: u32,
+}
+
+pub type MultisampleState {
+    nextInChain: usize,
+    count: u32,
+    mask: u32,
+    alphaToCoverageEnabled: u32,
+}
+
+pub type VertexState {
+    nextInChain: usize,
+    module: ShaderModule,
+    entryPoint: StringView,
+    constantCount: usize,
+    constants: usize,
+    bufferCount: usize,
+    buffers: usize,
+}
+
+pub type FragmentState {
+    nextInChain: usize,
+    module: ShaderModule,
+    entryPoint: StringView,
+    constantCount: usize,
+    constants: usize,
+    targetCount: usize,
+    targets: usize,
+}
+
+pub type ComputePassDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    timestampWrites: usize,
+}
+
+pub type ComputeState {
+    nextInChain: usize,
+    module: ShaderModule,
+    entryPoint: StringView,
+    constantCount: usize,
+    constants: usize,
+}
+
+pub type ComputePipelineDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    layout: PipelineLayout,
+    compute: ComputeState,
+}
+
+pub type RenderPipelineDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    layout: PipelineLayout,
+    vertex: VertexState,
+    primitive: PrimitiveState,
+    depthStencil: usize,
+    multisample: MultisampleState,
+    fragment: usize,
+}
+
+pub type RenderPassColorAttachment {
+    nextInChain: usize,
+    view: TextureView,
+    depthSlice: u32,
+    resolveTarget: TextureView,
+    loadOp: u32,
+    storeOp: u32,
+    clearValue: Color,
+}
+
+pub type RenderPassDepthStencilAttachment {
+    nextInChain: usize,
+    view: TextureView,
+    depthLoadOp: u32,
+    depthStoreOp: u32,
+    depthClearValue: f32,
+    depthReadOnly: u32,
+    stencilLoadOp: u32,
+    stencilStoreOp: u32,
+    stencilClearValue: u32,
+    stencilReadOnly: u32,
+}
+
+pub type RenderPassMaxDrawCount {
+    chain: ChainedStruct,
+    maxDrawCount: u64,
+}
+
+pub type RenderPassDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    colorAttachmentCount: usize,
+    colorAttachments: usize,
+    depthStencilAttachment: usize,
+    occlusionQuerySet: Handle,
+    timestampWrites: usize,
+}
+
+pub type XlibDisplayHandle {
+    display: usize,
+    screen: i32,
+}
+
+pub type XcbDisplayHandle {
+    connection: usize,
+    screen: i32,
+}
+
+pub type WaylandDisplayHandle {
+    display: usize,
+}
+
+pub type NativeDisplayHandle {
+    handleType: u32,
+    padding: u32,
+    data0: u64,
+    data1: u64,
+}
+
 pub type InstanceExtras {
     chain: ChainedStruct,
     backends: u64,
     flags: u64,
+    dx12ShaderCompiler: u32,
+    gles3MinorVersion: u32,
+    glFenceBehaviour: u32,
+    dxcPath: StringView,
+    dxcMaxShaderModel: u32,
+    dx12PresentationSystem: u32,
+    budgetForDeviceCreation: usize,
+    budgetForDeviceLoss: usize,
+    displayHandle: NativeDisplayHandle,
+}
+
+pub type RequestAdapterCallbackInfo {
+    nextInChain: usize,
+    mode: u32,
+    callback: usize,
+    userdata1: usize,
+    userdata2: usize,
+}
+
+pub type RequestDeviceCallbackInfo {
+    nextInChain: usize,
+    mode: u32,
+    callback: usize,
+    userdata1: usize,
+    userdata2: usize,
+}
+
+pub type ComputeApi {
+    createInstance: Proc,
+    instanceRelease: Proc,
+    instanceProcessEvents: Proc,
+    instanceRequestAdapter: Proc,
+    instanceWaitAny: Proc,
+    adapterRequestDevice: Proc,
+    adapterRelease: Proc,
+    deviceGetQueue: Proc,
+    deviceCreateBuffer: Proc,
+    deviceCreateShaderModule: Proc,
+    deviceCreateBindGroupLayout: Proc,
+    deviceCreateBindGroup: Proc,
+    deviceCreatePipelineLayout: Proc,
+    deviceCreateComputePipeline: Proc,
+    deviceCreateCommandEncoder: Proc,
+    devicePoll: Proc,
+    deviceRelease: Proc,
+    queueWriteBuffer: Proc,
+    queueSubmit: Proc,
+    queueRelease: Proc,
+    bufferMapAsync: Proc,
+    bufferGetConstMappedRange: Proc,
+    bufferGetMappedRange: Proc,
+    bufferUnmap: Proc,
+    bufferRelease: Proc,
+    bindGroupLayoutRelease: Proc,
+    bindGroupRelease: Proc,
+    pipelineLayoutRelease: Proc,
+    computePipelineRelease: Proc,
+    commandEncoderBeginComputePass: Proc,
+    commandEncoderCopyBufferToBuffer: Proc,
+    commandEncoderFinish: Proc,
+    commandEncoderRelease: Proc,
+    computePassEncoderSetPipeline: Proc,
+    computePassEncoderSetBindGroup: Proc,
+    computePassEncoderDispatchWorkgroups: Proc,
+    computePassEncoderEnd: Proc,
+    computePassEncoderRelease: Proc,
+    commandBufferRelease: Proc,
+    shaderModuleRelease: Proc,
+    getVersion: Proc,
+}
+
+pub type RenderApi {
+    createInstance: Proc,
+    instanceRelease: Proc,
+    instanceProcessEvents: Proc,
+    instanceRequestAdapter: Proc,
+    adapterRequestDevice: Proc,
+    adapterRelease: Proc,
+    deviceGetQueue: Proc,
+    deviceCreateBuffer: Proc,
+    deviceCreateTexture: Proc,
+    textureCreateView: Proc,
+    deviceCreateShaderModule: Proc,
+    deviceCreatePipelineLayout: Proc,
+    deviceCreateRenderPipeline: Proc,
+    deviceCreateCommandEncoder: Proc,
+    devicePoll: Proc,
+    deviceRelease: Proc,
+    queueSubmit: Proc,
+    queueRelease: Proc,
+    bufferMapAsync: Proc,
+    bufferGetConstMappedRange: Proc,
+    bufferUnmap: Proc,
+    bufferRelease: Proc,
+    pipelineLayoutRelease: Proc,
+    renderPipelineRelease: Proc,
+    textureRelease: Proc,
+    textureViewRelease: Proc,
+    commandEncoderBeginRenderPass: Proc,
+    commandEncoderCopyTextureToBuffer: Proc,
+    commandEncoderFinish: Proc,
+    commandEncoderRelease: Proc,
+    renderPassEncoderSetPipeline: Proc,
+    renderPassEncoderDraw: Proc,
+    renderPassEncoderEnd: Proc,
+    renderPassEncoderRelease: Proc,
+    commandBufferRelease: Proc,
+    shaderModuleRelease: Proc,
+    getVersion: Proc,
 }
 
 pub fn isNull(handle: Handle) -> Bool {
@@ -108,6 +1521,10 @@ pub fn isNull(handle: Handle) -> Bool {
 
 pub fn isPresent(handle: Handle) -> Bool {
     return handle != nullHandle
+}
+
+pub fn isProcPresent(proc: Proc) -> Bool {
+    return proc != nullHandle
 }
 
 pub fn bool32(value: Bool) -> Bool32 {
@@ -122,11 +1539,435 @@ pub fn emptyStringView() -> StringView {
 }
 
 pub fn defaultInstanceDescriptor() -> InstanceDescriptor {
-    return InstanceDescriptor { nextInChain: nullHandle }
+    return InstanceDescriptor { nextInChain: nullHandle, requiredFeatureCount: 0_usize, requiredFeatures: nullHandle, requiredLimits: nullHandle }
+}
+
+pub fn defaultNativeDisplayHandle() -> NativeDisplayHandle {
+    return NativeDisplayHandle { handleType: nativeDisplayHandleTypeNone(), padding: 0_u32, data0: 0_u64, data1: 0_u64 }
+}
+
+pub fn defaultXlibDisplayHandle() -> XlibDisplayHandle {
+    return XlibDisplayHandle { display: nullHandle, screen: 0 }
+}
+
+pub fn defaultXcbDisplayHandle() -> XcbDisplayHandle {
+    return XcbDisplayHandle { connection: nullHandle, screen: 0 }
+}
+
+pub fn defaultWaylandDisplayHandle() -> WaylandDisplayHandle {
+    return WaylandDisplayHandle { display: nullHandle }
+}
+
+pub fn defaultInstanceExtras() -> InstanceExtras {
+    return InstanceExtras { chain: chainedStruct(nullHandle, instanceExtrasSType()), backends: 0_u64, flags: 0_u64, dx12ShaderCompiler: 0_u32, gles3MinorVersion: 0_u32, glFenceBehaviour: 0_u32, dxcPath: emptyStringView(), dxcMaxShaderModel: 0_u32, dx12PresentationSystem: 0_u32, budgetForDeviceCreation: nullHandle, budgetForDeviceLoss: nullHandle, displayHandle: defaultNativeDisplayHandle() }
+}
+
+pub fn defaultSupportedInstanceFeatures() -> SupportedInstanceFeatures {
+    return SupportedInstanceFeatures { featureCount: 0_usize, features: nullHandle }
+}
+
+pub fn defaultSupportedWGSLLanguageFeatures() -> SupportedWGSLLanguageFeatures {
+    return SupportedWGSLLanguageFeatures { featureCount: 0_usize, features: nullHandle }
+}
+
+pub fn defaultSupportedFeatures() -> SupportedFeatures {
+    return SupportedFeatures { featureCount: 0_usize, features: nullHandle }
+}
+
+pub fn defaultInstanceLimits() -> InstanceLimits {
+    return InstanceLimits { nextInChain: nullHandle, timedWaitAnyMaxCount: 0_usize }
+}
+
+pub fn defaultLimits() -> Limits {
+    return Limits { nextInChain: nullHandle, maxTextureDimension1D: limitU32Undefined, maxTextureDimension2D: limitU32Undefined, maxTextureDimension3D: limitU32Undefined, maxTextureArrayLayers: limitU32Undefined, maxBindGroups: limitU32Undefined, maxBindGroupsPlusVertexBuffers: limitU32Undefined, maxBindingsPerBindGroup: limitU32Undefined, maxDynamicUniformBuffersPerPipelineLayout: limitU32Undefined, maxDynamicStorageBuffersPerPipelineLayout: limitU32Undefined, maxSampledTexturesPerShaderStage: limitU32Undefined, maxSamplersPerShaderStage: limitU32Undefined, maxStorageBuffersPerShaderStage: limitU32Undefined, maxStorageTexturesPerShaderStage: limitU32Undefined, maxUniformBuffersPerShaderStage: limitU32Undefined, maxUniformBufferBindingSize: limitU64Undefined, maxStorageBufferBindingSize: limitU64Undefined, minUniformBufferOffsetAlignment: limitU32Undefined, minStorageBufferOffsetAlignment: limitU32Undefined, maxVertexBuffers: limitU32Undefined, maxBufferSize: limitU64Undefined, maxVertexAttributes: limitU32Undefined, maxVertexBufferArrayStride: limitU32Undefined, maxInterStageShaderVariables: limitU32Undefined, maxColorAttachments: limitU32Undefined, maxColorAttachmentBytesPerSample: limitU32Undefined, maxComputeWorkgroupStorageSize: limitU32Undefined, maxComputeInvocationsPerWorkgroup: limitU32Undefined, maxComputeWorkgroupSizeX: limitU32Undefined, maxComputeWorkgroupSizeY: limitU32Undefined, maxComputeWorkgroupSizeZ: limitU32Undefined, maxComputeWorkgroupsPerDimension: limitU32Undefined, maxImmediateSize: limitU32Undefined }
+}
+
+pub fn defaultCompatibilityModeLimits() -> CompatibilityModeLimits {
+    return CompatibilityModeLimits { chain: chainedStruct(nullHandle, compatibilityModeLimitsSType()), maxStorageBuffersInVertexStage: limitU32Undefined, maxStorageTexturesInVertexStage: limitU32Undefined, maxStorageBuffersInFragmentStage: limitU32Undefined, maxStorageTexturesInFragmentStage: limitU32Undefined }
+}
+
+pub fn defaultNativeLimits() -> NativeLimits {
+    return NativeLimits { chain: chainedStruct(nullHandle, nativeLimitsSType()), maxNonSamplerBindings: limitU32Undefined, maxBindingArrayElementsPerShaderStage: limitU32Undefined, maxBindingArraySamplerElementsPerShaderStage: limitU32Undefined, maxMultiviewViewCount: limitU32Undefined }
 }
 
 pub fn defaultRequestAdapterOptions() -> RequestAdapterOptions {
-    return RequestAdapterOptions { nextInChain: nullHandle, compatibleSurface: nullHandle, powerPreference: 0_u32, forceFallbackAdapter: false32 }
+    return RequestAdapterOptions { nextInChain: nullHandle, featureLevel: 0_u32, powerPreference: 0_u32, forceFallbackAdapter: false32, backendType: 0_u32, compatibleSurface: nullHandle }
+}
+
+pub fn defaultRequestAdapterWebXROptions() -> RequestAdapterWebXROptions {
+    return RequestAdapterWebXROptions { chain: chainedStruct(nullHandle, requestAdapterWebXROptionsSType()), xrCompatible: false32 }
+}
+
+pub fn future(id: u64) -> Future {
+    return Future { id: id }
+}
+
+pub fn chainedStruct(next: usize, sType: u32) -> ChainedStruct {
+    return ChainedStruct { next: next, sType: sType }
+}
+
+pub fn defaultFutureWaitInfo() -> FutureWaitInfo {
+    return FutureWaitInfo { future: future(0_u64), completed: false32 }
+}
+
+pub fn defaultCallbackInfo() -> CallbackInfo {
+    return CallbackInfo { nextInChain: nullHandle, mode: 0_u32, callback: nullHandle, userdata1: nullHandle, userdata2: nullHandle }
+}
+
+pub fn defaultRequestAdapterCallbackInfo() -> RequestAdapterCallbackInfo {
+    return RequestAdapterCallbackInfo { nextInChain: nullHandle, mode: 0_u32, callback: nullHandle, userdata1: nullHandle, userdata2: nullHandle }
+}
+
+pub fn defaultRequestDeviceCallbackInfo() -> RequestDeviceCallbackInfo {
+    return RequestDeviceCallbackInfo { nextInChain: nullHandle, mode: 0_u32, callback: nullHandle, userdata1: nullHandle, userdata2: nullHandle }
+}
+
+pub fn defaultComputeApi() -> ComputeApi {
+    return ComputeApi { createInstance: nullHandle, instanceRelease: nullHandle, instanceProcessEvents: nullHandle, instanceRequestAdapter: nullHandle, instanceWaitAny: nullHandle, adapterRequestDevice: nullHandle, adapterRelease: nullHandle, deviceGetQueue: nullHandle, deviceCreateBuffer: nullHandle, deviceCreateShaderModule: nullHandle, deviceCreateBindGroupLayout: nullHandle, deviceCreateBindGroup: nullHandle, deviceCreatePipelineLayout: nullHandle, deviceCreateComputePipeline: nullHandle, deviceCreateCommandEncoder: nullHandle, devicePoll: nullHandle, deviceRelease: nullHandle, queueWriteBuffer: nullHandle, queueSubmit: nullHandle, queueRelease: nullHandle, bufferMapAsync: nullHandle, bufferGetConstMappedRange: nullHandle, bufferGetMappedRange: nullHandle, bufferUnmap: nullHandle, bufferRelease: nullHandle, bindGroupLayoutRelease: nullHandle, bindGroupRelease: nullHandle, pipelineLayoutRelease: nullHandle, computePipelineRelease: nullHandle, commandEncoderBeginComputePass: nullHandle, commandEncoderCopyBufferToBuffer: nullHandle, commandEncoderFinish: nullHandle, commandEncoderRelease: nullHandle, computePassEncoderSetPipeline: nullHandle, computePassEncoderSetBindGroup: nullHandle, computePassEncoderDispatchWorkgroups: nullHandle, computePassEncoderEnd: nullHandle, computePassEncoderRelease: nullHandle, commandBufferRelease: nullHandle, shaderModuleRelease: nullHandle, getVersion: nullHandle }
+}
+
+pub fn computeApiProcCount() -> usize {
+    return 41_usize
+}
+
+pub fn computeApiReady(api: ComputeApi) -> Bool {
+    return isProcPresent(api.createInstance) && isProcPresent(api.instanceRelease) && isProcPresent(api.instanceProcessEvents) && isProcPresent(api.instanceRequestAdapter) && isProcPresent(api.instanceWaitAny) && isProcPresent(api.adapterRequestDevice) && isProcPresent(api.adapterRelease) && isProcPresent(api.deviceGetQueue) && isProcPresent(api.deviceCreateBuffer) && isProcPresent(api.deviceCreateShaderModule) && isProcPresent(api.deviceCreateBindGroupLayout) && isProcPresent(api.deviceCreateBindGroup) && isProcPresent(api.deviceCreatePipelineLayout) && isProcPresent(api.deviceCreateComputePipeline) && isProcPresent(api.deviceCreateCommandEncoder) && isProcPresent(api.devicePoll) && isProcPresent(api.deviceRelease) && isProcPresent(api.queueWriteBuffer) && isProcPresent(api.queueSubmit) && isProcPresent(api.queueRelease) && isProcPresent(api.bufferMapAsync) && isProcPresent(api.bufferGetConstMappedRange) && isProcPresent(api.bufferGetMappedRange) && isProcPresent(api.bufferUnmap) && isProcPresent(api.bufferRelease) && isProcPresent(api.bindGroupLayoutRelease) && isProcPresent(api.bindGroupRelease) && isProcPresent(api.pipelineLayoutRelease) && isProcPresent(api.computePipelineRelease) && isProcPresent(api.commandEncoderBeginComputePass) && isProcPresent(api.commandEncoderCopyBufferToBuffer) && isProcPresent(api.commandEncoderFinish) && isProcPresent(api.commandEncoderRelease) && isProcPresent(api.computePassEncoderSetPipeline) && isProcPresent(api.computePassEncoderSetBindGroup) && isProcPresent(api.computePassEncoderDispatchWorkgroups) && isProcPresent(api.computePassEncoderEnd) && isProcPresent(api.computePassEncoderRelease) && isProcPresent(api.commandBufferRelease) && isProcPresent(api.shaderModuleRelease) && isProcPresent(api.getVersion)
+}
+
+pub fn defaultRenderApi() -> RenderApi {
+    return RenderApi { createInstance: nullHandle, instanceRelease: nullHandle, instanceProcessEvents: nullHandle, instanceRequestAdapter: nullHandle, adapterRequestDevice: nullHandle, adapterRelease: nullHandle, deviceGetQueue: nullHandle, deviceCreateBuffer: nullHandle, deviceCreateTexture: nullHandle, textureCreateView: nullHandle, deviceCreateShaderModule: nullHandle, deviceCreatePipelineLayout: nullHandle, deviceCreateRenderPipeline: nullHandle, deviceCreateCommandEncoder: nullHandle, devicePoll: nullHandle, deviceRelease: nullHandle, queueSubmit: nullHandle, queueRelease: nullHandle, bufferMapAsync: nullHandle, bufferGetConstMappedRange: nullHandle, bufferUnmap: nullHandle, bufferRelease: nullHandle, pipelineLayoutRelease: nullHandle, renderPipelineRelease: nullHandle, textureRelease: nullHandle, textureViewRelease: nullHandle, commandEncoderBeginRenderPass: nullHandle, commandEncoderCopyTextureToBuffer: nullHandle, commandEncoderFinish: nullHandle, commandEncoderRelease: nullHandle, renderPassEncoderSetPipeline: nullHandle, renderPassEncoderDraw: nullHandle, renderPassEncoderEnd: nullHandle, renderPassEncoderRelease: nullHandle, commandBufferRelease: nullHandle, shaderModuleRelease: nullHandle, getVersion: nullHandle }
+}
+
+pub fn renderApiProcCount() -> usize {
+    return 37_usize
+}
+
+pub fn renderApiReady(api: RenderApi) -> Bool {
+    return isProcPresent(api.createInstance) && isProcPresent(api.instanceRelease) && isProcPresent(api.instanceProcessEvents) && isProcPresent(api.instanceRequestAdapter) && isProcPresent(api.adapterRequestDevice) && isProcPresent(api.adapterRelease) && isProcPresent(api.deviceGetQueue) && isProcPresent(api.deviceCreateBuffer) && isProcPresent(api.deviceCreateTexture) && isProcPresent(api.textureCreateView) && isProcPresent(api.deviceCreateShaderModule) && isProcPresent(api.deviceCreatePipelineLayout) && isProcPresent(api.deviceCreateRenderPipeline) && isProcPresent(api.deviceCreateCommandEncoder) && isProcPresent(api.devicePoll) && isProcPresent(api.deviceRelease) && isProcPresent(api.queueSubmit) && isProcPresent(api.queueRelease) && isProcPresent(api.bufferMapAsync) && isProcPresent(api.bufferGetConstMappedRange) && isProcPresent(api.bufferUnmap) && isProcPresent(api.bufferRelease) && isProcPresent(api.pipelineLayoutRelease) && isProcPresent(api.renderPipelineRelease) && isProcPresent(api.textureRelease) && isProcPresent(api.textureViewRelease) && isProcPresent(api.commandEncoderBeginRenderPass) && isProcPresent(api.commandEncoderCopyTextureToBuffer) && isProcPresent(api.commandEncoderFinish) && isProcPresent(api.commandEncoderRelease) && isProcPresent(api.renderPassEncoderSetPipeline) && isProcPresent(api.renderPassEncoderDraw) && isProcPresent(api.renderPassEncoderEnd) && isProcPresent(api.renderPassEncoderRelease) && isProcPresent(api.commandBufferRelease) && isProcPresent(api.shaderModuleRelease) && isProcPresent(api.getVersion)
+}
+
+pub fn defaultQueueDescriptor() -> QueueDescriptor {
+    return QueueDescriptor { nextInChain: nullHandle, label: emptyStringView() }
+}
+
+pub fn defaultRenderBundleDescriptor() -> RenderBundleDescriptor {
+    return RenderBundleDescriptor { nextInChain: nullHandle, label: emptyStringView() }
+}
+
+pub fn defaultRenderBundleEncoderDescriptor() -> RenderBundleEncoderDescriptor {
+    return RenderBundleEncoderDescriptor { nextInChain: nullHandle, label: emptyStringView(), colorFormatCount: 0_usize, colorFormats: nullHandle, depthStencilFormat: 0_u32, sampleCount: 1_u32, depthReadOnly: false32, stencilReadOnly: false32 }
+}
+
+pub fn defaultDeviceLostCallbackInfo() -> DeviceLostCallbackInfo {
+    return DeviceLostCallbackInfo { nextInChain: nullHandle, mode: 0_u32, callback: nullHandle, userdata1: nullHandle, userdata2: nullHandle }
+}
+
+pub fn defaultUncapturedErrorCallbackInfo() -> UncapturedErrorCallbackInfo {
+    return UncapturedErrorCallbackInfo { nextInChain: nullHandle, callback: nullHandle, userdata1: nullHandle, userdata2: nullHandle }
+}
+
+pub fn defaultDeviceDescriptor() -> DeviceDescriptor {
+    return DeviceDescriptor { nextInChain: nullHandle, label: emptyStringView(), requiredFeatureCount: 0_usize, requiredFeatures: nullHandle, requiredLimits: nullHandle, defaultQueue: defaultQueueDescriptor(), deviceLostCallbackInfo: defaultDeviceLostCallbackInfo(), uncapturedErrorCallbackInfo: defaultUncapturedErrorCallbackInfo() }
+}
+
+pub fn defaultDeviceExtras() -> DeviceExtras {
+    return DeviceExtras { chain: chainedStruct(nullHandle, deviceExtrasSType()), tracePath: emptyStringView() }
+}
+
+pub fn defaultBufferMapCallbackInfo() -> BufferMapCallbackInfo {
+    return BufferMapCallbackInfo { nextInChain: nullHandle, mode: 0_u32, callback: nullHandle, userdata1: nullHandle, userdata2: nullHandle }
+}
+
+pub fn defaultCompilationInfoCallbackInfo() -> CompilationInfoCallbackInfo {
+    return CompilationInfoCallbackInfo { nextInChain: nullHandle, mode: 0_u32, callback: nullHandle, userdata1: nullHandle, userdata2: nullHandle }
+}
+
+pub fn defaultCreateComputePipelineAsyncCallbackInfo() -> CreateComputePipelineAsyncCallbackInfo {
+    return CreateComputePipelineAsyncCallbackInfo { nextInChain: nullHandle, mode: 0_u32, callback: nullHandle, userdata1: nullHandle, userdata2: nullHandle }
+}
+
+pub fn defaultCreateRenderPipelineAsyncCallbackInfo() -> CreateRenderPipelineAsyncCallbackInfo {
+    return CreateRenderPipelineAsyncCallbackInfo { nextInChain: nullHandle, mode: 0_u32, callback: nullHandle, userdata1: nullHandle, userdata2: nullHandle }
+}
+
+pub fn defaultPopErrorScopeCallbackInfo() -> PopErrorScopeCallbackInfo {
+    return PopErrorScopeCallbackInfo { nextInChain: nullHandle, mode: 0_u32, callback: nullHandle, userdata1: nullHandle, userdata2: nullHandle }
+}
+
+pub fn defaultQueueWorkDoneCallbackInfo() -> QueueWorkDoneCallbackInfo {
+    return QueueWorkDoneCallbackInfo { nextInChain: nullHandle, mode: 0_u32, callback: nullHandle, userdata1: nullHandle, userdata2: nullHandle }
+}
+
+pub fn defaultBufferBindingLayout() -> BufferBindingLayout {
+    return BufferBindingLayout { nextInChain: nullHandle, bindingType: 0_u32, hasDynamicOffset: false32, minBindingSize: 0_u64 }
+}
+
+pub fn defaultSamplerBindingLayout() -> SamplerBindingLayout {
+    return SamplerBindingLayout { nextInChain: nullHandle, bindingType: 0_u32 }
+}
+
+pub fn defaultTextureBindingLayout() -> TextureBindingLayout {
+    return TextureBindingLayout { nextInChain: nullHandle, sampleType: 0_u32, viewDimension: 0_u32, multisampled: false32 }
+}
+
+pub fn defaultStorageTextureBindingLayout() -> StorageTextureBindingLayout {
+    return StorageTextureBindingLayout { nextInChain: nullHandle, access: 0_u32, format: 0_u32, viewDimension: 0_u32 }
+}
+
+pub fn defaultBindGroupLayoutEntry() -> BindGroupLayoutEntry {
+    return BindGroupLayoutEntry { nextInChain: nullHandle, binding: 0_u32, visibility: 0_u64, bindingArraySize: 0_u32, buffer: defaultBufferBindingLayout(), sampler: defaultSamplerBindingLayout(), texture: defaultTextureBindingLayout(), storageTexture: defaultStorageTextureBindingLayout() }
+}
+
+pub fn defaultBindGroupLayoutEntryExtras() -> BindGroupLayoutEntryExtras {
+    return BindGroupLayoutEntryExtras { chain: chainedStruct(nullHandle, bindGroupLayoutEntryExtrasSType()), count: 0_u32 }
+}
+
+pub fn defaultExternalTextureBindingLayout() -> ExternalTextureBindingLayout {
+    return ExternalTextureBindingLayout { chain: chainedStruct(nullHandle, externalTextureBindingLayoutSType()) }
+}
+
+pub fn defaultTextureBindingViewDimension() -> TextureBindingViewDimension {
+    return TextureBindingViewDimension { chain: chainedStruct(nullHandle, textureBindingViewDimensionSType()), textureBindingViewDimension: 0_u32 }
+}
+
+pub fn defaultBindGroupLayoutDescriptor() -> BindGroupLayoutDescriptor {
+    return BindGroupLayoutDescriptor { nextInChain: nullHandle, label: emptyStringView(), entryCount: 0_usize, entries: nullHandle }
+}
+
+pub fn defaultBindGroupEntry() -> BindGroupEntry {
+    return BindGroupEntry { nextInChain: nullHandle, binding: 0_u32, buffer: nullHandle, offset: 0_u64, size: wholeSize, sampler: nullHandle, textureView: nullHandle }
+}
+
+pub fn defaultBindGroupEntryExtras() -> BindGroupEntryExtras {
+    return BindGroupEntryExtras { chain: chainedStruct(nullHandle, bindGroupEntryExtrasSType()), buffers: nullHandle, bufferCount: 0_usize, samplers: nullHandle, samplerCount: 0_usize, textureViews: nullHandle, textureViewCount: 0_usize }
+}
+
+pub fn defaultExternalTextureBindingEntry() -> ExternalTextureBindingEntry {
+    return ExternalTextureBindingEntry { chain: chainedStruct(nullHandle, externalTextureBindingEntrySType()), externalTexture: nullHandle }
+}
+
+pub fn defaultBindGroupDescriptor() -> BindGroupDescriptor {
+    return BindGroupDescriptor { nextInChain: nullHandle, label: emptyStringView(), layout: nullHandle, entryCount: 0_usize, entries: nullHandle }
+}
+
+pub fn defaultPipelineLayoutDescriptor() -> PipelineLayoutDescriptor {
+    return PipelineLayoutDescriptor { nextInChain: nullHandle, label: emptyStringView(), bindGroupLayoutCount: 0_usize, bindGroupLayouts: nullHandle, immediateSize: 0_u32 }
+}
+
+pub fn defaultPipelineLayoutExtras() -> PipelineLayoutExtras {
+    return PipelineLayoutExtras { chain: chainedStruct(nullHandle, pipelineLayoutExtrasSType()), immediateDataSize: 0_u32 }
+}
+
+pub fn defaultSamplerDescriptor() -> SamplerDescriptor {
+    return SamplerDescriptor { nextInChain: nullHandle, label: emptyStringView(), addressModeU: 0_u32, addressModeV: 0_u32, addressModeW: 0_u32, magFilter: 0_u32, minFilter: 0_u32, mipmapFilter: 0_u32, lodMinClamp: 0.0, lodMaxClamp: 32.0, compare: 0_u32, maxAnisotropy: 1_u16 }
+}
+
+pub fn color(r: f64, g: f64, b: f64, a: f64) -> Color {
+    return Color { r: r, g: g, b: b, a: a }
+}
+
+pub fn extent3D(width: u32, height: u32, depthOrArrayLayers: u32) -> Extent3D {
+    return Extent3D { width: width, height: height, depthOrArrayLayers: depthOrArrayLayers }
+}
+
+pub fn origin3D(x: u32, y: u32, z: u32) -> Origin3D {
+    return Origin3D { x: x, y: y, z: z }
+}
+
+pub fn defaultCommandEncoderDescriptor() -> CommandEncoderDescriptor {
+    return CommandEncoderDescriptor { nextInChain: nullHandle, label: emptyStringView() }
+}
+
+pub fn defaultShaderModuleDescriptor() -> ShaderModuleDescriptor {
+    return ShaderModuleDescriptor { nextInChain: nullHandle, label: emptyStringView() }
+}
+
+pub fn defaultShaderModuleDescriptorSpirV() -> ShaderModuleDescriptorSpirV {
+    return ShaderModuleDescriptorSpirV { label: emptyStringView(), sourceSize: 0_u32, source: nullHandle }
+}
+
+pub fn defaultRegistryReport() -> RegistryReport {
+    return RegistryReport { numAllocated: 0_usize, numKeptFromUser: 0_usize, numReleasedFromUser: 0_usize, elementSize: 0_usize }
+}
+
+pub fn defaultHubReport() -> HubReport {
+    return HubReport { adapters: defaultRegistryReport(), devices: defaultRegistryReport(), queues: defaultRegistryReport(), pipelineLayouts: defaultRegistryReport(), shaderModules: defaultRegistryReport(), bindGroupLayouts: defaultRegistryReport(), bindGroups: defaultRegistryReport(), commandBuffers: defaultRegistryReport(), renderBundles: defaultRegistryReport(), renderPipelines: defaultRegistryReport(), computePipelines: defaultRegistryReport(), pipelineCaches: defaultRegistryReport(), querySets: defaultRegistryReport(), buffers: defaultRegistryReport(), textures: defaultRegistryReport(), textureViews: defaultRegistryReport(), samplers: defaultRegistryReport() }
+}
+
+pub fn defaultGlobalReport() -> GlobalReport {
+    return GlobalReport { surfaces: defaultRegistryReport(), hub: defaultHubReport() }
+}
+
+pub fn defaultInstanceEnumerateAdapterOptions() -> InstanceEnumerateAdapterOptions {
+    return InstanceEnumerateAdapterOptions { nextInChain: nullHandle, backends: 0_u64 }
+}
+
+pub fn defaultShaderDefine() -> ShaderDefine {
+    return ShaderDefine { name: emptyStringView(), value: emptyStringView() }
+}
+
+pub fn defaultShaderSourceWGSL() -> ShaderSourceWGSL {
+    return ShaderSourceWGSL { chain: chainedStruct(nullHandle, shaderSourceWGSLSType()), code: emptyStringView() }
+}
+
+pub fn defaultShaderSourceSPIRV() -> ShaderSourceSPIRV {
+    return ShaderSourceSPIRV { chain: chainedStruct(nullHandle, shaderSourceSPIRVSType()), codeSize: 0_u32, code: nullHandle }
+}
+
+pub fn defaultShaderSourceGLSL() -> ShaderSourceGLSL {
+    return ShaderSourceGLSL { chain: chainedStruct(nullHandle, shaderSourceGLSLSType()), stage: 0_u64, code: emptyStringView(), defineCount: 0_u32, defines: nullHandle }
+}
+
+pub fn defaultPrimitiveState() -> PrimitiveState {
+    return PrimitiveState { nextInChain: nullHandle, topology: 0_u32, stripIndexFormat: 0_u32, frontFace: 0_u32, cullMode: 0_u32, unclippedDepth: false32 }
+}
+
+pub fn defaultPrimitiveStateExtras() -> PrimitiveStateExtras {
+    return PrimitiveStateExtras { chain: chainedStruct(nullHandle, primitiveStateExtrasSType()), polygonMode: polygonModeFill(), conservative: false32 }
+}
+
+pub fn defaultMultisampleState() -> MultisampleState {
+    return MultisampleState { nextInChain: nullHandle, count: 1_u32, mask: 4294967295_u32, alphaToCoverageEnabled: false32 }
+}
+
+pub fn defaultCompilationMessage() -> CompilationMessage {
+    return CompilationMessage { nextInChain: nullHandle, message: emptyStringView(), messageType: 0_u32, lineNum: 0_u64, linePos: 0_u64, offset: 0_u64, length: 0_u64 }
+}
+
+pub fn defaultCompilationInfo() -> CompilationInfo {
+    return CompilationInfo { nextInChain: nullHandle, messageCount: 0_usize, messages: nullHandle }
+}
+
+pub fn defaultConstantEntry() -> ConstantEntry {
+    return ConstantEntry { nextInChain: nullHandle, key: emptyStringView(), value: 0.0 }
+}
+
+pub fn defaultStencilFaceState() -> StencilFaceState {
+    return StencilFaceState { compare: 0_u32, failOp: 0_u32, depthFailOp: 0_u32, passOp: 0_u32 }
+}
+
+pub fn defaultDepthStencilState() -> DepthStencilState {
+    return DepthStencilState { nextInChain: nullHandle, format: 0_u32, depthWriteEnabled: optionalBoolUndefined(), depthCompare: 0_u32, stencilFront: defaultStencilFaceState(), stencilBack: defaultStencilFaceState(), stencilReadMask: 4294967295_u32, stencilWriteMask: 4294967295_u32, depthBias: 0_i32, depthBiasSlopeScale: 0.0, depthBiasClamp: 0.0 }
+}
+
+pub fn defaultVertexAttribute() -> VertexAttribute {
+    return VertexAttribute { nextInChain: nullHandle, format: 0_u32, offset: 0_u64, shaderLocation: 0_u32 }
+}
+
+pub fn defaultVertexBufferLayout() -> VertexBufferLayout {
+    return VertexBufferLayout { nextInChain: nullHandle, stepMode: 0_u32, arrayStride: 0_u64, attributeCount: 0_usize, attributes: nullHandle }
+}
+
+pub fn defaultTextureViewDescriptor() -> TextureViewDescriptor {
+    return TextureViewDescriptor { nextInChain: nullHandle, label: emptyStringView(), format: 0_u32, dimension: 0_u32, baseMipLevel: 0_u32, mipLevelCount: limitU32Undefined, baseArrayLayer: 0_u32, arrayLayerCount: limitU32Undefined, aspect: 0_u32, usage: 0_u64 }
+}
+
+pub fn defaultImageSubresourceRange() -> ImageSubresourceRange {
+    return ImageSubresourceRange { aspect: 1_u32, baseMipLevel: 0_u32, mipLevelCount: limitU32Undefined, baseArrayLayer: 0_u32, arrayLayerCount: limitU32Undefined }
+}
+
+pub fn defaultTextureComponentSwizzle() -> TextureComponentSwizzle {
+    return TextureComponentSwizzle { r: 0_u32, g: 0_u32, b: 0_u32, a: 0_u32 }
+}
+
+pub fn defaultTextureComponentSwizzleDescriptor() -> TextureComponentSwizzleDescriptor {
+    return TextureComponentSwizzleDescriptor { chain: chainedStruct(nullHandle, textureComponentSwizzleDescriptorSType()), swizzle: defaultTextureComponentSwizzle() }
+}
+
+pub fn defaultQuerySetDescriptor() -> QuerySetDescriptor {
+    return QuerySetDescriptor { nextInChain: nullHandle, label: emptyStringView(), queryType: 0_u32, count: 0_u32 }
+}
+
+pub fn defaultQuerySetDescriptorExtras() -> QuerySetDescriptorExtras {
+    return QuerySetDescriptorExtras { chain: chainedStruct(nullHandle, querySetDescriptorExtrasSType()), pipelineStatistics: nullHandle, pipelineStatisticCount: 0_usize }
+}
+
+pub fn defaultPassTimestampWrites() -> PassTimestampWrites {
+    return PassTimestampWrites { nextInChain: nullHandle, querySet: nullHandle, beginningOfPassWriteIndex: limitU32Undefined, endOfPassWriteIndex: limitU32Undefined }
+}
+
+pub fn defaultSurfaceDescriptor() -> SurfaceDescriptor {
+    return SurfaceDescriptor { nextInChain: nullHandle, label: emptyStringView() }
+}
+
+pub fn defaultSurfaceCapabilities() -> SurfaceCapabilities {
+    return SurfaceCapabilities { nextInChain: nullHandle, usages: 0_u64, formatCount: 0_usize, formats: nullHandle, presentModeCount: 0_usize, presentModes: nullHandle, alphaModeCount: 0_usize, alphaModes: nullHandle }
+}
+
+pub fn defaultSurfaceConfiguration() -> SurfaceConfiguration {
+    return SurfaceConfiguration { nextInChain: nullHandle, device: nullHandle, format: 0_u32, usage: textureUsageRenderAttachment(), width: 0_u32, height: 0_u32, viewFormatCount: 0_usize, viewFormats: nullHandle, alphaMode: 0_u32, presentMode: 0_u32 }
+}
+
+pub fn defaultSurfaceConfigurationExtras() -> SurfaceConfigurationExtras {
+    return SurfaceConfigurationExtras { chain: chainedStruct(nullHandle, surfaceConfigurationExtrasSType()), desiredMaximumFrameLatency: 2_u32 }
+}
+
+pub fn defaultSurfaceColorManagement() -> SurfaceColorManagement {
+    return SurfaceColorManagement { chain: chainedStruct(nullHandle, surfaceColorManagementSType()), colorSpace: 0_u32, toneMappingMode: 0_u32 }
+}
+
+pub fn defaultSurfaceSourceAndroidNativeWindow() -> SurfaceSourceAndroidNativeWindow {
+    return SurfaceSourceAndroidNativeWindow { chain: chainedStruct(nullHandle, surfaceSourceAndroidNativeWindowSType()), window: nullHandle }
+}
+
+pub fn defaultSurfaceSourceMetalLayer() -> SurfaceSourceMetalLayer {
+    return SurfaceSourceMetalLayer { chain: chainedStruct(nullHandle, surfaceSourceMetalLayerSType()), layer: nullHandle }
+}
+
+pub fn defaultSurfaceSourceWaylandSurface() -> SurfaceSourceWaylandSurface {
+    return SurfaceSourceWaylandSurface { chain: chainedStruct(nullHandle, surfaceSourceWaylandSurfaceSType()), display: nullHandle, surface: nullHandle }
+}
+
+pub fn defaultSurfaceSourceWindowsHWND() -> SurfaceSourceWindowsHWND {
+    return SurfaceSourceWindowsHWND { chain: chainedStruct(nullHandle, surfaceSourceWindowsHWNDSType()), hinstance: nullHandle, hwnd: nullHandle }
+}
+
+pub fn defaultSurfaceSourceXCBWindow() -> SurfaceSourceXCBWindow {
+    return SurfaceSourceXCBWindow { chain: chainedStruct(nullHandle, surfaceSourceXCBWindowSType()), connection: nullHandle, window: 0_u32 }
+}
+
+pub fn defaultSurfaceSourceXlibWindow() -> SurfaceSourceXlibWindow {
+    return SurfaceSourceXlibWindow { chain: chainedStruct(nullHandle, surfaceSourceXlibWindowSType()), display: nullHandle, window: 0_u64 }
+}
+
+pub fn defaultSurfaceSourceSwapChainPanel() -> SurfaceSourceSwapChainPanel {
+    return SurfaceSourceSwapChainPanel { chain: chainedStruct(nullHandle, surfaceSourceSwapChainPanelSType()), panelNative: nullHandle }
+}
+
+pub fn defaultSurfaceTexture() -> SurfaceTexture {
+    return SurfaceTexture { nextInChain: nullHandle, texture: nullHandle, status: 0_u32 }
+}
+
+pub fn defaultRenderPassDepthStencilAttachment() -> RenderPassDepthStencilAttachment {
+    return RenderPassDepthStencilAttachment { nextInChain: nullHandle, view: nullHandle, depthLoadOp: 0_u32, depthStoreOp: 0_u32, depthClearValue: 0.0, depthReadOnly: false32, stencilLoadOp: 0_u32, stencilStoreOp: 0_u32, stencilClearValue: 0_u32, stencilReadOnly: false32 }
+}
+
+pub fn defaultRenderPassMaxDrawCount() -> RenderPassMaxDrawCount {
+    return RenderPassMaxDrawCount { chain: chainedStruct(nullHandle, renderPassMaxDrawCountSType()), maxDrawCount: 50000000_u64 }
+}
+
+pub fn defaultTexelCopyBufferLayout() -> TexelCopyBufferLayout {
+    return TexelCopyBufferLayout { offset: 0_u64, bytesPerRow: limitU32Undefined, rowsPerImage: limitU32Undefined }
+}
+
+pub fn defaultTexelCopyBufferInfo() -> TexelCopyBufferInfo {
+    return TexelCopyBufferInfo { layout: defaultTexelCopyBufferLayout(), buffer: nullHandle }
+}
+
+pub fn defaultTexelCopyTextureInfo() -> TexelCopyTextureInfo {
+    return TexelCopyTextureInfo { texture: nullHandle, mipLevel: 0_u32, origin: origin3D(0_u32, 0_u32, 0_u32), aspect: 0_u32 }
+}
+
+pub fn defaultComputePassDescriptor() -> ComputePassDescriptor {
+    return ComputePassDescriptor { nextInChain: nullHandle, label: emptyStringView(), timestampWrites: nullHandle }
+}
+
+pub fn defaultComputeState() -> ComputeState {
+    return ComputeState { nextInChain: nullHandle, module: nullHandle, entryPoint: emptyStringView(), constantCount: 0_usize, constants: nullHandle }
+}
+
+pub fn defaultComputePipelineDescriptor() -> ComputePipelineDescriptor {
+    return ComputePipelineDescriptor { nextInChain: nullHandle, label: emptyStringView(), layout: nullHandle, compute: defaultComputeState() }
 }
 
 pub fn bufferUsageCopySrc() -> Flags {
@@ -161,6 +2002,1146 @@ pub fn bufferUsageIndex() -> Flags {
     return 16_u64
 }
 
+pub fn bufferUsageIndirect() -> Flags {
+    return 256_u64
+}
+
+pub fn bufferUsageQueryResolve() -> Flags {
+    return 512_u64
+}
+
+pub fn mapModeRead() -> Flags {
+    return 1_u64
+}
+
+pub fn mapModeWrite() -> Flags {
+    return 2_u64
+}
+
+pub fn textureUsageCopySrc() -> Flags {
+    return 1_u64
+}
+
+pub fn textureUsageCopyDst() -> Flags {
+    return 2_u64
+}
+
+pub fn textureUsageTextureBinding() -> Flags {
+    return 4_u64
+}
+
+pub fn textureUsageStorageBinding() -> Flags {
+    return 8_u64
+}
+
+pub fn textureUsageRenderAttachment() -> Flags {
+    return 16_u64
+}
+
+pub fn textureUsageTransientAttachment() -> Flags {
+    return 32_u64
+}
+
+pub fn textureFormatBC1RGBAUnorm() -> u32 {
+    return 50_u32
+}
+
+pub fn textureFormatETC2RGB8Unorm() -> u32 {
+    return 64_u32
+}
+
+pub fn textureFormatASTC12x12UnormSrgb() -> u32 {
+    return 101_u32
+}
+
+pub fn textureAspectAll() -> u32 {
+    return 1_u32
+}
+
+pub fn textureAspectStencilOnly() -> u32 {
+    return 2_u32
+}
+
+pub fn textureAspectDepthOnly() -> u32 {
+    return 3_u32
+}
+
+pub fn colorWriteMaskAll() -> Flags {
+    return 15_u64
+}
+
+pub fn colorWriteMaskRed() -> Flags {
+    return 1_u64
+}
+
+pub fn colorWriteMaskGreen() -> Flags {
+    return 2_u64
+}
+
+pub fn colorWriteMaskBlue() -> Flags {
+    return 4_u64
+}
+
+pub fn colorWriteMaskAlpha() -> Flags {
+    return 8_u64
+}
+
+pub fn instanceFeatureTimedWaitAny() -> u32 {
+    return 1_u32
+}
+
+pub fn instanceFeatureShaderSourceSPIRV() -> u32 {
+    return 2_u32
+}
+
+pub fn instanceFeatureMultipleDevicesPerAdapter() -> u32 {
+    return 3_u32
+}
+
+pub fn dx12CompilerFxc() -> u32 {
+    return 1_u32
+}
+
+pub fn dx12CompilerDxc() -> u32 {
+    return 2_u32
+}
+
+pub fn gles3MinorVersionAutomatic() -> u32 {
+    return 0_u32
+}
+
+pub fn gles3MinorVersion2() -> u32 {
+    return 3_u32
+}
+
+pub fn nativeQueryTypePipelineStatistics() -> u32 {
+    return 196608_u32
+}
+
+pub fn dxcMaxShaderModelV6_7() -> u32 {
+    return 7_u32
+}
+
+pub fn glFenceBehaviourAutoFinish() -> u32 {
+    return 1_u32
+}
+
+pub fn dx12SwapchainKindDxgiFromHwnd() -> u32 {
+    return 1_u32
+}
+
+pub fn dx12SwapchainKindDxgiFromVisual() -> u32 {
+    return 2_u32
+}
+
+pub fn nativeDisplayHandleTypeNone() -> u32 {
+    return 0_u32
+}
+
+pub fn nativeDisplayHandleTypeXlib() -> u32 {
+    return 1_u32
+}
+
+pub fn nativeDisplayHandleTypeXcb() -> u32 {
+    return 2_u32
+}
+
+pub fn nativeDisplayHandleTypeWayland() -> u32 {
+    return 3_u32
+}
+
+pub fn nativeTextureFormatR16Unorm() -> u32 {
+    return 196609_u32
+}
+
+pub fn nativeTextureFormatR16Snorm() -> u32 {
+    return 196610_u32
+}
+
+pub fn nativeTextureFormatRg16Unorm() -> u32 {
+    return 196611_u32
+}
+
+pub fn nativeTextureFormatRg16Snorm() -> u32 {
+    return 196612_u32
+}
+
+pub fn nativeTextureFormatRgba16Unorm() -> u32 {
+    return 196613_u32
+}
+
+pub fn nativeTextureFormatRgba16Snorm() -> u32 {
+    return 196614_u32
+}
+
+pub fn nativeTextureFormatNV12() -> u32 {
+    return 196615_u32
+}
+
+pub fn nativeTextureFormatP010() -> u32 {
+    return 196616_u32
+}
+
+pub fn featureCoreFeaturesAndLimits() -> u32 {
+    return 1_u32
+}
+
+pub fn featureDepthClipControl() -> u32 {
+    return 2_u32
+}
+
+pub fn featureDepth32FloatStencil8() -> u32 {
+    return 3_u32
+}
+
+pub fn featureTextureCompressionBC() -> u32 {
+    return 4_u32
+}
+
+pub fn featureTextureCompressionBCSliced3D() -> u32 {
+    return 5_u32
+}
+
+pub fn featureTextureCompressionETC2() -> u32 {
+    return 6_u32
+}
+
+pub fn featureTextureCompressionASTC() -> u32 {
+    return 7_u32
+}
+
+pub fn featureTextureCompressionASTCSliced3D() -> u32 {
+    return 8_u32
+}
+
+pub fn featureTimestampQuery() -> u32 {
+    return 9_u32
+}
+
+pub fn featureIndirectFirstInstance() -> u32 {
+    return 10_u32
+}
+
+pub fn featureShaderF16() -> u32 {
+    return 11_u32
+}
+
+pub fn featureRG11B10UfloatRenderable() -> u32 {
+    return 12_u32
+}
+
+pub fn featureBGRA8UnormStorage() -> u32 {
+    return 13_u32
+}
+
+pub fn featureFloat32Filterable() -> u32 {
+    return 14_u32
+}
+
+pub fn featureFloat32Blendable() -> u32 {
+    return 15_u32
+}
+
+pub fn featureClipDistances() -> u32 {
+    return 16_u32
+}
+
+pub fn featureDualSourceBlending() -> u32 {
+    return 17_u32
+}
+
+pub fn featureSubgroups() -> u32 {
+    return 18_u32
+}
+
+pub fn featureTextureFormatsTier1() -> u32 {
+    return 19_u32
+}
+
+pub fn featureTextureFormatsTier2() -> u32 {
+    return 20_u32
+}
+
+pub fn featurePrimitiveIndex() -> u32 {
+    return 21_u32
+}
+
+pub fn featureTextureComponentSwizzle() -> u32 {
+    return 22_u32
+}
+
+pub fn nativeFeatureImmediates() -> u32 {
+    return 196609_u32
+}
+
+pub fn nativeFeatureTextureAdapterSpecificFormatFeatures() -> u32 {
+    return 196610_u32
+}
+
+pub fn nativeFeatureMultiDrawIndirectCount() -> u32 {
+    return 196612_u32
+}
+
+pub fn nativeFeatureVertexWritableStorage() -> u32 {
+    return 196613_u32
+}
+
+pub fn nativeFeatureTextureBindingArray() -> u32 {
+    return 196614_u32
+}
+
+pub fn nativeFeatureSampledTextureAndStorageBufferArrayNonUniformIndexing() -> u32 {
+    return 196615_u32
+}
+
+pub fn nativeFeaturePipelineStatisticsQuery() -> u32 {
+    return 196616_u32
+}
+
+pub fn nativeFeatureStorageResourceBindingArray() -> u32 {
+    return 196617_u32
+}
+
+pub fn nativeFeaturePartiallyBoundBindingArray() -> u32 {
+    return 196618_u32
+}
+
+pub fn nativeFeatureTextureFormat16bitNorm() -> u32 {
+    return 196619_u32
+}
+
+pub fn nativeFeatureTextureCompressionAstcHdr() -> u32 {
+    return 196620_u32
+}
+
+pub fn nativeFeatureMappablePrimaryBuffers() -> u32 {
+    return 196622_u32
+}
+
+pub fn nativeFeatureBufferBindingArray() -> u32 {
+    return 196623_u32
+}
+
+pub fn nativeFeatureStorageTextureArrayNonUniformIndexing() -> u32 {
+    return 196624_u32
+}
+
+pub fn nativeFeaturePolygonModeLine() -> u32 {
+    return 196627_u32
+}
+
+pub fn nativeFeaturePolygonModePoint() -> u32 {
+    return 196628_u32
+}
+
+pub fn nativeFeatureConservativeRasterization() -> u32 {
+    return 196629_u32
+}
+
+pub fn nativeFeatureClearTexture() -> u32 {
+    return 196630_u32
+}
+
+pub fn nativeFeatureMultiview() -> u32 {
+    return 196632_u32
+}
+
+pub fn nativeFeatureVertexAttribute64bit() -> u32 {
+    return 196633_u32
+}
+
+pub fn nativeFeatureTextureFormatNv12() -> u32 {
+    return 196634_u32
+}
+
+pub fn nativeFeatureRayQuery() -> u32 {
+    return 196636_u32
+}
+
+pub fn nativeFeatureShaderF64() -> u32 {
+    return 196637_u32
+}
+
+pub fn nativeFeatureShaderI16() -> u32 {
+    return 196638_u32
+}
+
+pub fn nativeFeatureShaderEarlyDepthTest() -> u32 {
+    return 196640_u32
+}
+
+pub fn nativeFeatureSubgroup() -> u32 {
+    return 196641_u32
+}
+
+pub fn nativeFeatureSubgroupVertex() -> u32 {
+    return 196642_u32
+}
+
+pub fn nativeFeatureSubgroupBarrier() -> u32 {
+    return 196643_u32
+}
+
+pub fn nativeFeatureTimestampQueryInsideEncoders() -> u32 {
+    return 196644_u32
+}
+
+pub fn nativeFeatureTimestampQueryInsidePasses() -> u32 {
+    return 196645_u32
+}
+
+pub fn nativeFeatureShaderInt64() -> u32 {
+    return 196646_u32
+}
+
+pub fn nativeFeatureShaderFloat32Atomic() -> u32 {
+    return 196647_u32
+}
+
+pub fn nativeFeatureTextureAtomic() -> u32 {
+    return 196648_u32
+}
+
+pub fn nativeFeatureTextureFormatP010() -> u32 {
+    return 196649_u32
+}
+
+pub fn nativeFeaturePipelineCache() -> u32 {
+    return 196651_u32
+}
+
+pub fn nativeFeatureShaderInt64AtomicMinMax() -> u32 {
+    return 196652_u32
+}
+
+pub fn nativeFeatureShaderInt64AtomicAllOps() -> u32 {
+    return 196653_u32
+}
+
+pub fn nativeFeatureTextureInt64Atomic() -> u32 {
+    return 196656_u32
+}
+
+pub fn nativeFeatureShaderBarycentrics() -> u32 {
+    return 196663_u32
+}
+
+pub fn nativeFeatureSelectiveMultiview() -> u32 {
+    return 196664_u32
+}
+
+pub fn nativeFeatureMultisampleArray() -> u32 {
+    return 196666_u32
+}
+
+pub fn nativeFeatureCooperativeMatrix() -> u32 {
+    return 196667_u32
+}
+
+pub fn nativeFeatureShaderPerVertex() -> u32 {
+    return 196668_u32
+}
+
+pub fn nativeFeatureShaderDrawIndex() -> u32 {
+    return 196669_u32
+}
+
+pub fn nativeFeatureAccelerationStructureBindingArray() -> u32 {
+    return 196670_u32
+}
+
+pub fn nativeFeatureMemoryDecorationCoherent() -> u32 {
+    return 196671_u32
+}
+
+pub fn nativeFeatureMemoryDecorationVolatile() -> u32 {
+    return 196672_u32
+}
+
+pub fn wgslFeatureReadonlyAndReadwriteStorageTextures() -> u32 {
+    return 1_u32
+}
+
+pub fn wgslFeaturePacked4x8IntegerDotProduct() -> u32 {
+    return 2_u32
+}
+
+pub fn wgslFeatureUnrestrictedPointerParameters() -> u32 {
+    return 3_u32
+}
+
+pub fn wgslFeaturePointerCompositeAccess() -> u32 {
+    return 4_u32
+}
+
+pub fn wgslFeatureUniformBufferStandardLayout() -> u32 {
+    return 5_u32
+}
+
+pub fn wgslFeatureSubgroupId() -> u32 {
+    return 6_u32
+}
+
+pub fn wgslFeatureTextureAndSamplerLet() -> u32 {
+    return 7_u32
+}
+
+pub fn wgslFeatureSubgroupUniformity() -> u32 {
+    return 8_u32
+}
+
+pub fn wgslFeatureTextureFormatsTier1() -> u32 {
+    return 9_u32
+}
+
+pub fn wgslFeatureLinearIndexing() -> u32 {
+    return 10_u32
+}
+
+pub fn optionalBoolFalse() -> u32 {
+    return 0_u32
+}
+
+pub fn optionalBoolTrue() -> u32 {
+    return 1_u32
+}
+
+pub fn optionalBoolUndefined() -> u32 {
+    return 2_u32
+}
+
+pub fn compareFunctionNever() -> u32 {
+    return 1_u32
+}
+
+pub fn compareFunctionLess() -> u32 {
+    return 2_u32
+}
+
+pub fn compareFunctionEqual() -> u32 {
+    return 3_u32
+}
+
+pub fn compareFunctionLessEqual() -> u32 {
+    return 4_u32
+}
+
+pub fn compareFunctionGreater() -> u32 {
+    return 5_u32
+}
+
+pub fn compareFunctionNotEqual() -> u32 {
+    return 6_u32
+}
+
+pub fn compareFunctionGreaterEqual() -> u32 {
+    return 7_u32
+}
+
+pub fn compareFunctionAlways() -> u32 {
+    return 8_u32
+}
+
+pub fn blendFactorSrcAlphaSaturated() -> u32 {
+    return 11_u32
+}
+
+pub fn blendFactorConstant() -> u32 {
+    return 12_u32
+}
+
+pub fn blendFactorOneMinusConstant() -> u32 {
+    return 13_u32
+}
+
+pub fn blendFactorSrc1() -> u32 {
+    return 14_u32
+}
+
+pub fn blendFactorOneMinusSrc1() -> u32 {
+    return 15_u32
+}
+
+pub fn blendFactorSrc1Alpha() -> u32 {
+    return 16_u32
+}
+
+pub fn blendFactorOneMinusSrc1Alpha() -> u32 {
+    return 17_u32
+}
+
+pub fn compilationInfoRequestStatusSuccess() -> u32 {
+    return 1_u32
+}
+
+pub fn compilationInfoRequestStatusCallbackCancelled() -> u32 {
+    return 2_u32
+}
+
+pub fn compilationMessageTypeError() -> u32 {
+    return 1_u32
+}
+
+pub fn compilationMessageTypeWarning() -> u32 {
+    return 2_u32
+}
+
+pub fn compilationMessageTypeInfo() -> u32 {
+    return 3_u32
+}
+
+pub fn stencilOperationKeep() -> u32 {
+    return 1_u32
+}
+
+pub fn stencilOperationZero() -> u32 {
+    return 2_u32
+}
+
+pub fn stencilOperationReplace() -> u32 {
+    return 3_u32
+}
+
+pub fn stencilOperationInvert() -> u32 {
+    return 4_u32
+}
+
+pub fn stencilOperationIncrementClamp() -> u32 {
+    return 5_u32
+}
+
+pub fn stencilOperationDecrementClamp() -> u32 {
+    return 6_u32
+}
+
+pub fn stencilOperationIncrementWrap() -> u32 {
+    return 7_u32
+}
+
+pub fn stencilOperationDecrementWrap() -> u32 {
+    return 8_u32
+}
+
+pub fn queryTypeUndefined() -> u32 {
+    return 0_u32
+}
+
+pub fn queryTypeOcclusion() -> u32 {
+    return 1_u32
+}
+
+pub fn queryTypeTimestamp() -> u32 {
+    return 2_u32
+}
+
+pub fn pipelineStatisticVertexShaderInvocations() -> u32 {
+    return 0_u32
+}
+
+pub fn pipelineStatisticClipperInvocations() -> u32 {
+    return 1_u32
+}
+
+pub fn pipelineStatisticClipperPrimitivesOut() -> u32 {
+    return 2_u32
+}
+
+pub fn pipelineStatisticFragmentShaderInvocations() -> u32 {
+    return 3_u32
+}
+
+pub fn pipelineStatisticComputeShaderInvocations() -> u32 {
+    return 4_u32
+}
+
+pub fn polygonModeFill() -> u32 {
+    return 0_u32
+}
+
+pub fn polygonModeLine() -> u32 {
+    return 1_u32
+}
+
+pub fn polygonModePoint() -> u32 {
+    return 2_u32
+}
+
+pub fn querySetIndexUndefined() -> u32 {
+    return limitU32Undefined
+}
+
+pub fn stencilReferenceDefault() -> u32 {
+    return 0_u32
+}
+
+pub fn presentModeFifo() -> u32 {
+    return 1_u32
+}
+
+pub fn presentModeFifoRelaxed() -> u32 {
+    return 2_u32
+}
+
+pub fn presentModeImmediate() -> u32 {
+    return 3_u32
+}
+
+pub fn presentModeMailbox() -> u32 {
+    return 4_u32
+}
+
+pub fn predefinedColorSpaceSRGB() -> u32 {
+    return 1_u32
+}
+
+pub fn predefinedColorSpaceDisplayP3() -> u32 {
+    return 2_u32
+}
+
+pub fn toneMappingModeStandard() -> u32 {
+    return 1_u32
+}
+
+pub fn toneMappingModeExtended() -> u32 {
+    return 2_u32
+}
+
+pub fn compositeAlphaModeAuto() -> u32 {
+    return 0_u32
+}
+
+pub fn compositeAlphaModeOpaque() -> u32 {
+    return 1_u32
+}
+
+pub fn compositeAlphaModePremultiplied() -> u32 {
+    return 2_u32
+}
+
+pub fn compositeAlphaModeUnpremultiplied() -> u32 {
+    return 3_u32
+}
+
+pub fn compositeAlphaModeInherit() -> u32 {
+    return 4_u32
+}
+
+pub fn createPipelineAsyncStatusSuccess() -> u32 {
+    return 1_u32
+}
+
+pub fn createPipelineAsyncStatusCallbackCancelled() -> u32 {
+    return 2_u32
+}
+
+pub fn createPipelineAsyncStatusValidationError() -> u32 {
+    return 3_u32
+}
+
+pub fn createPipelineAsyncStatusInternalError() -> u32 {
+    return 4_u32
+}
+
+pub fn componentSwizzleZero() -> u32 {
+    return 1_u32
+}
+
+pub fn componentSwizzleOne() -> u32 {
+    return 2_u32
+}
+
+pub fn componentSwizzleR() -> u32 {
+    return 3_u32
+}
+
+pub fn componentSwizzleG() -> u32 {
+    return 4_u32
+}
+
+pub fn componentSwizzleB() -> u32 {
+    return 5_u32
+}
+
+pub fn componentSwizzleA() -> u32 {
+    return 6_u32
+}
+
+pub fn surfaceTextureStatusUndefined() -> u32 {
+    return 0_u32
+}
+
+pub fn surfaceTextureStatusSuccessOptimal() -> u32 {
+    return 1_u32
+}
+
+pub fn surfaceTextureStatusSuccessSuboptimal() -> u32 {
+    return 2_u32
+}
+
+pub fn surfaceTextureStatusTimeout() -> u32 {
+    return 3_u32
+}
+
+pub fn surfaceTextureStatusOutdated() -> u32 {
+    return 4_u32
+}
+
+pub fn surfaceTextureStatusLost() -> u32 {
+    return 5_u32
+}
+
+pub fn surfaceTextureStatusError() -> u32 {
+    return 6_u32
+}
+
+pub fn surfaceTextureStatusNativeOccluded() -> u32 {
+    return 196609_u32
+}
+
+pub fn shaderSourceWGSLSType() -> u32 {
+    return 2_u32
+}
+
+pub fn shaderSourceSPIRVSType() -> u32 {
+    return 1_u32
+}
+
+pub fn renderPassMaxDrawCountSType() -> u32 {
+    return 3_u32
+}
+
+pub fn deviceExtrasSType() -> u32 {
+    return 196609_u32
+}
+
+pub fn nativeLimitsSType() -> u32 {
+    return 196610_u32
+}
+
+pub fn pipelineLayoutExtrasSType() -> u32 {
+    return 196611_u32
+}
+
+pub fn shaderSourceGLSLSType() -> u32 {
+    return 196612_u32
+}
+
+pub fn instanceExtrasSType() -> u32 {
+    return 196614_u32
+}
+
+pub fn bindGroupEntryExtrasSType() -> u32 {
+    return 196615_u32
+}
+
+pub fn bindGroupLayoutEntryExtrasSType() -> u32 {
+    return 196616_u32
+}
+
+pub fn querySetDescriptorExtrasSType() -> u32 {
+    return 196617_u32
+}
+
+pub fn surfaceSourceMetalLayerSType() -> u32 {
+    return 4_u32
+}
+
+pub fn surfaceSourceWindowsHWNDSType() -> u32 {
+    return 5_u32
+}
+
+pub fn surfaceSourceXlibWindowSType() -> u32 {
+    return 6_u32
+}
+
+pub fn surfaceSourceWaylandSurfaceSType() -> u32 {
+    return 7_u32
+}
+
+pub fn surfaceSourceAndroidNativeWindowSType() -> u32 {
+    return 8_u32
+}
+
+pub fn surfaceSourceXCBWindowSType() -> u32 {
+    return 9_u32
+}
+
+pub fn surfaceColorManagementSType() -> u32 {
+    return 10_u32
+}
+
+pub fn requestAdapterWebXROptionsSType() -> u32 {
+    return 11_u32
+}
+
+pub fn textureComponentSwizzleDescriptorSType() -> u32 {
+    return 12_u32
+}
+
+pub fn externalTextureBindingLayoutSType() -> u32 {
+    return 13_u32
+}
+
+pub fn externalTextureBindingEntrySType() -> u32 {
+    return 14_u32
+}
+
+pub fn compatibilityModeLimitsSType() -> u32 {
+    return 15_u32
+}
+
+pub fn textureBindingViewDimensionSType() -> u32 {
+    return 16_u32
+}
+
+pub fn surfaceConfigurationExtrasSType() -> u32 {
+    return 196618_u32
+}
+
+pub fn surfaceSourceSwapChainPanelSType() -> u32 {
+    return 196619_u32
+}
+
+pub fn primitiveStateExtrasSType() -> u32 {
+    return 196620_u32
+}
+
+pub fn shaderStageVertex() -> Flags {
+    return 1_u64
+}
+
+pub fn shaderStageFragment() -> Flags {
+    return 2_u64
+}
+
+pub fn shaderStageCompute() -> Flags {
+    return 4_u64
+}
+
+pub fn bufferBindingUniform() -> u32 {
+    return 2_u32
+}
+
+pub fn bufferBindingStorage() -> u32 {
+    return 3_u32
+}
+
+pub fn bufferBindingReadOnlyStorage() -> u32 {
+    return 4_u32
+}
+
+pub fn samplerBindingFiltering() -> u32 {
+    return 2_u32
+}
+
+pub fn textureSampleFloat() -> u32 {
+    return 2_u32
+}
+
+pub fn vertexFormatUndefined() -> u32 {
+    return 0_u32
+}
+
+pub fn vertexFormatFloat32() -> u32 {
+    return 28_u32
+}
+
+pub fn vertexFormatFloat32x2() -> u32 {
+    return 29_u32
+}
+
+pub fn vertexFormatFloat32x3() -> u32 {
+    return 30_u32
+}
+
+pub fn vertexFormatFloat32x4() -> u32 {
+    return 31_u32
+}
+
+pub fn vertexFormatUint32() -> u32 {
+    return 32_u32
+}
+
+pub fn vertexFormatUint32x2() -> u32 {
+    return 33_u32
+}
+
+pub fn vertexFormatUint32x3() -> u32 {
+    return 34_u32
+}
+
+pub fn vertexFormatUint32x4() -> u32 {
+    return 35_u32
+}
+
+pub fn vertexFormatSint32() -> u32 {
+    return 36_u32
+}
+
+pub fn vertexFormatSint32x2() -> u32 {
+    return 37_u32
+}
+
+pub fn vertexFormatSint32x3() -> u32 {
+    return 38_u32
+}
+
+pub fn vertexFormatSint32x4() -> u32 {
+    return 39_u32
+}
+
+pub fn vertexFormatUnorm8x4() -> u32 {
+    return 9_u32
+}
+
+pub fn vertexFormatUnorm8x4BGRA() -> u32 {
+    return 41_u32
+}
+
+pub fn vertexStepModeUndefined() -> u32 {
+    return 0_u32
+}
+
+pub fn vertexStepModeVertex() -> u32 {
+    return 1_u32
+}
+
+pub fn vertexStepModeInstance() -> u32 {
+    return 2_u32
+}
+
+pub fn callbackModeWaitAnyOnly() -> u32 {
+    return 1_u32
+}
+
+pub fn callbackModeAllowProcessEvents() -> u32 {
+    return 2_u32
+}
+
+pub fn callbackModeAllowSpontaneous() -> u32 {
+    return 3_u32
+}
+
+pub fn errorFilterValidation() -> u32 {
+    return 1_u32
+}
+
+pub fn errorFilterOutOfMemory() -> u32 {
+    return 2_u32
+}
+
+pub fn errorFilterInternal() -> u32 {
+    return 3_u32
+}
+
+pub fn errorTypeNoError() -> u32 {
+    return 1_u32
+}
+
+pub fn errorTypeValidation() -> u32 {
+    return 2_u32
+}
+
+pub fn popErrorScopeStatusSuccess() -> u32 {
+    return 1_u32
+}
+
+pub fn popErrorScopeStatusCallbackCancelled() -> u32 {
+    return 2_u32
+}
+
+pub fn popErrorScopeStatusError() -> u32 {
+    return 3_u32
+}
+
+pub fn queueWorkDoneStatusSuccess() -> u32 {
+    return 1_u32
+}
+
+pub fn queueWorkDoneStatusCallbackCancelled() -> u32 {
+    return 2_u32
+}
+
+pub fn queueWorkDoneStatusError() -> u32 {
+    return 3_u32
+}
+
+pub fn featureLevelCompatibility() -> u32 {
+    return 1_u32
+}
+
+pub fn featureLevelCore() -> u32 {
+    return 2_u32
+}
+
+pub fn powerPreferenceLowPower() -> u32 {
+    return 1_u32
+}
+
+pub fn powerPreferenceHighPerformance() -> u32 {
+    return 2_u32
+}
+
+pub fn backendTypeNull() -> u32 {
+    return 1_u32
+}
+
+pub fn backendTypeVulkan() -> u32 {
+    return 6_u32
+}
+
+pub fn backendTypeOpenGL() -> u32 {
+    return 7_u32
+}
+
+pub fn backendTypeOpenGLES() -> u32 {
+    return 8_u32
+}
+
+pub fn requestAdapterStatusSuccess() -> u32 {
+    return 1_u32
+}
+
+pub fn requestAdapterStatusUnavailable() -> u32 {
+    return 3_u32
+}
+
+pub fn requestAdapterStatusError() -> u32 {
+    return 4_u32
+}
+
+pub fn requestDeviceStatusSuccess() -> u32 {
+    return 1_u32
+}
+
+pub fn requestDeviceStatusError() -> u32 {
+    return 3_u32
+}
+
+pub fn waitStatusSuccess() -> u32 {
+    return 1_u32
+}
+
+pub fn waitStatusTimedOut() -> u32 {
+    return 2_u32
+}
+
+pub fn waitStatusError() -> u32 {
+    return 3_u32
+}
+
+pub fn mapAsyncStatusSuccess() -> u32 {
+    return 1_u32
+}
+
+pub fn mapAsyncStatusError() -> u32 {
+    return 3_u32
+}
+
+pub fn instanceBackendAll() -> Flags {
+    return 0_u64
+}
+
 pub fn instanceBackendVulkan() -> Flags {
     return 1_u64
 }
@@ -185,12 +3166,36 @@ pub fn instanceBackendPrimary() -> Flags {
     return 45_u64
 }
 
+pub fn instanceBackendSecondary() -> Flags {
+    return 2_u64
+}
+
+pub fn instanceFlagEmpty() -> Flags {
+    return 0_u64
+}
+
 pub fn instanceFlagDebug() -> Flags {
     return 1_u64
 }
 
 pub fn instanceFlagValidation() -> Flags {
     return 2_u64
+}
+
+pub fn instanceFlagAllowUnderlyingNoncompliantAdapter() -> Flags {
+    return 8_u64
+}
+
+pub fn instanceFlagDefault() -> Flags {
+    return 16777216_u64
+}
+
+pub fn instanceFlagDebugging() -> Flags {
+    return 33554432_u64
+}
+
+pub fn instanceFlagAdvancedDebugging() -> Flags {
+    return 67108864_u64
 }
 
 pub fn instanceFlagWithEnv() -> Flags {
