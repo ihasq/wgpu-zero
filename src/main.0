@@ -1,0 +1,8 @@
+use lib
+
+pub fn main(world: World) -> Void raises {
+    let desc: InstanceDescriptor = defaultInstanceDescriptor()
+    if desc.nextInChain == nullHandle && bufferUsageCopyDst() == 8_u64 {
+        check world.out.write("wgpu-zero package ok\n")
+    }
+}

@@ -1,0 +1,5 @@
+extern c "include/wgpu_zero.h" as wgpu_native
+
+pub fn main(world: World) -> Void raises {
+    check world.out.write("wgpu-zero metadata ok\n")
+}

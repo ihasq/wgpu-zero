@@ -1,0 +1,198 @@
+extern c "include/wgpu_zero.h" as wgpu_native
+
+pub alias Handle = usize
+pub alias Instance = Handle
+pub alias Adapter = Handle
+pub alias Device = Handle
+pub alias Queue = Handle
+pub alias Buffer = Handle
+pub alias Texture = Handle
+pub alias TextureView = Handle
+pub alias ShaderModule = Handle
+pub alias Surface = Handle
+pub alias Flags = u64
+pub alias Bool32 = u32
+
+pub const false32: Bool32 = 0_u32
+pub const true32: Bool32 = 1_u32
+pub const nullHandle: Handle = 0_usize
+pub const strlen: usize = 18446744073709551615_usize
+pub const wholeSize: u64 = 18446744073709551615_u64
+pub const limitU32Undefined: u32 = 4294967295_u32
+pub const limitU64Undefined: u64 = 18446744073709551615_u64
+
+pub enum LogLevel : u32 {
+    off,
+    error,
+    warn,
+    info,
+    debug,
+    trace,
+}
+
+pub enum PowerPreference : u32 {
+    undefined,
+    lowPower,
+    highPerformance,
+}
+
+pub enum TextureFormat : u32 {
+    undefined,
+    r8Unorm,
+    r8Snorm,
+    r8Uint,
+    r8Sint,
+    r16Uint,
+    r16Sint,
+    r16Float,
+    rg8Unorm,
+    rg8Snorm,
+    rg8Uint,
+    rg8Sint,
+    r32Float,
+    r32Uint,
+    r32Sint,
+    rg16Uint,
+    rg16Sint,
+    rg16Float,
+    rgba8Unorm,
+    rgba8UnormSrgb,
+    rgba8Snorm,
+    rgba8Uint,
+    rgba8Sint,
+    bgra8Unorm,
+    bgra8UnormSrgb,
+    depth24Plus,
+    depth24PlusStencil8,
+    depth32Float,
+}
+
+pub extern type StringView {
+    data: usize,
+    length: usize,
+}
+
+pub extern type ChainedStruct {
+    next: usize,
+    sType: u32,
+}
+
+pub extern type InstanceDescriptor {
+    nextInChain: usize,
+}
+
+pub extern type RequestAdapterOptions {
+    nextInChain: usize,
+    compatibleSurface: usize,
+    powerPreference: u32,
+    forceFallbackAdapter: u32,
+}
+
+pub type BufferDescriptor {
+    nextInChain: usize,
+    label: StringView,
+    usage: u64,
+    size: u64,
+    mappedAtCreation: u32,
+}
+
+pub type InstanceExtras {
+    chain: ChainedStruct,
+    backends: u64,
+    flags: u64,
+}
+
+pub fn isNull(handle: Handle) -> Bool {
+    return handle == nullHandle
+}
+
+pub fn isPresent(handle: Handle) -> Bool {
+    return handle != nullHandle
+}
+
+pub fn bool32(value: Bool) -> Bool32 {
+    if value {
+        return true32
+    }
+    return false32
+}
+
+pub fn emptyStringView() -> StringView {
+    return StringView { data: nullHandle, length: strlen }
+}
+
+pub fn defaultInstanceDescriptor() -> InstanceDescriptor {
+    return InstanceDescriptor { nextInChain: nullHandle }
+}
+
+pub fn defaultRequestAdapterOptions() -> RequestAdapterOptions {
+    return RequestAdapterOptions { nextInChain: nullHandle, compatibleSurface: nullHandle, powerPreference: 0_u32, forceFallbackAdapter: false32 }
+}
+
+pub fn bufferUsageCopySrc() -> Flags {
+    return 4_u64
+}
+
+pub fn bufferUsageCopyDst() -> Flags {
+    return 8_u64
+}
+
+pub fn bufferUsageMapRead() -> Flags {
+    return 1_u64
+}
+
+pub fn bufferUsageMapWrite() -> Flags {
+    return 2_u64
+}
+
+pub fn bufferUsageUniform() -> Flags {
+    return 64_u64
+}
+
+pub fn bufferUsageStorage() -> Flags {
+    return 128_u64
+}
+
+pub fn bufferUsageVertex() -> Flags {
+    return 32_u64
+}
+
+pub fn bufferUsageIndex() -> Flags {
+    return 16_u64
+}
+
+pub fn instanceBackendVulkan() -> Flags {
+    return 1_u64
+}
+
+pub fn instanceBackendGL() -> Flags {
+    return 2_u64
+}
+
+pub fn instanceBackendMetal() -> Flags {
+    return 4_u64
+}
+
+pub fn instanceBackendDX12() -> Flags {
+    return 8_u64
+}
+
+pub fn instanceBackendBrowserWebGPU() -> Flags {
+    return 32_u64
+}
+
+pub fn instanceBackendPrimary() -> Flags {
+    return 45_u64
+}
+
+pub fn instanceFlagDebug() -> Flags {
+    return 1_u64
+}
+
+pub fn instanceFlagValidation() -> Flags {
+    return 2_u64
+}
+
+pub fn instanceFlagWithEnv() -> Flags {
+    return 134217728_u64
+}

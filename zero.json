@@ -1,0 +1,35 @@
+{
+  "package": {
+    "name": "wgpu-zero",
+    "version": "0.1.0",
+    "license": "MIT"
+  },
+  "targets": {
+    "cli": {
+      "kind": "exe",
+      "main": "src/main.0",
+      "defaultTarget": "linux-x64",
+      "devTarget": "host",
+      "releaseProfile": "release-small"
+    }
+  },
+  "c": {
+    "libs": {
+      "wgpu_native": {
+        "headers": ["include/wgpu_zero.h"],
+        "include": ["include"],
+        "link": ["wgpu_native"],
+        "mode": "dynamic"
+      }
+    }
+  },
+  "deps": {},
+  "profiles": {
+    "dev": { "inherits": "dev" },
+    "release-small": { "inherits": "release-small" }
+  },
+  "docs": {
+    "readme": "README.md",
+    "examples": ["examples/metadata.0"]
+  }
+}
